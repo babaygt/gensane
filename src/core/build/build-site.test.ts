@@ -975,7 +975,7 @@ describe("llms.txt", () => {
 
   it("is only written when the config asks for it", () => {
     const files = built({ content, config: { site } }).files.map(({ path }) => path);
-    expect(files.filter((path) => path.endsWith(".md") || path.endsWith(".txt"))).toEqual([]);
+    expect(files.filter((path) => path.endsWith(".md") || path.startsWith("llms"))).toEqual([]);
   });
 
   it("lists the pages, each section in reading order, the posts and the projects, with full addresses", () => {
@@ -1056,5 +1056,109 @@ describe("llms.txt", () => {
       config: withLlms({}),
     });
     expect(fileOf(files, "llms.txt")).toContain("- [Now \\[2026\\]](/now/index.md)");
+  });
+});
+
+const withCover = (cover: string) => post("2026-11-17", `cover: ${cover}\n`);
+
+describe("link previews", () => {
+  const preview = "{{ canonical }} {{ previewImage }}";
+  const templates = { ...plainTheme, "post.html": preview, "404.html": preview };
+  const site = { url: "https://example.com" };
+
+  it("gives each page its full address, and no picture without a cover or site.image", () => {
+    const result = built({ content: { "blog/a.md": minimal.post }, templates, config: { site } });
+    expect(fileOf(result, "blog/a/index.html")).toBe("https://example.com/blog/a/ ");
+  });
+
+  it("uses the cover as the picture, as a full address", () => {
+    const content = { "blog/a.md": withCover("/images/a.png") };
+    const page = fileOf(
+      built({ content, templates, config: { site }, publicFiles: ["images/a.png"] }),
+      "blog/a/index.html",
+    );
+    expect(page).toBe("https://example.com/blog/a/ https://example.com/images/a.png");
+    const project = built({
+      content: { "projects/a.md": `---\ntitle: A\ncover: /images/a.png\n---\n` },
+      templates: { ...templates, "project.html": preview },
+      config: { site },
+      publicFiles: ["images/a.png"],
+    });
+    expect(fileOf(project, "projects/a/index.html")).toBe(
+      "https://example.com/projects/a/ https://example.com/images/a.png",
+    );
+  });
+
+  it("reads a cover next to the post from the post's address, and leaves one on another site as it is", () => {
+    const next = built({
+      content: { "blog/a.md": withCover("a.png") },
+      templates,
+      config: { site },
+      publicFiles: ["blog/a/a.png"],
+    });
+    expect(fileOf(next, "blog/a/index.html")).toContain(" https://example.com/blog/a/a.png");
+    const other = built({
+      content: { "blog/a.md": withCover("https://cdn.example.org/a.png") },
+      templates,
+      config: { site },
+    });
+    expect(fileOf(other, "blog/a/index.html")).toContain(" https://cdn.example.org/a.png");
+  });
+
+  it("uses site.image for a page without a cover, and the cover over it", () => {
+    const content = { "blog/a.md": minimal.post, "blog/b.md": withCover("/images/a.png") };
+    const result = built({
+      content,
+      templates,
+      config: { site: { ...site, image: "/images/site.png" } },
+      publicFiles: ["images/a.png", "images/site.png"],
+    });
+    expect(fileOf(result, "blog/a/index.html")).toContain(" https://example.com/images/site.png");
+    expect(fileOf(result, "blog/b/index.html")).toContain(" https://example.com/images/a.png");
+  });
+
+  it("adds the path of a site under one, once, also in an attribute", () => {
+    const result = built({
+      content: { "blog/a.md": withCover("/images/a.png") },
+      templates: {
+        ...templates,
+        "post.html": `<link rel="canonical" href="{{ canonical }}">${preview}`,
+      },
+      config: { site: { url: "https://ada.github.io/notes/" } },
+      publicFiles: ["images/a.png"],
+    });
+    expect(fileOf(result, "blog/a/index.html")).toBe(
+      '<link rel="canonical" href="https://ada.github.io/notes/blog/a/">https://ada.github.io/notes/blog/a/ https://ada.github.io/notes/images/a.png',
+    );
+  });
+
+  it("gives nothing without the address of the site, or on the page for missing pages", () => {
+    const without = built({
+      content: { "blog/a.md": withCover("/images/a.png") },
+      templates,
+      config: { site: { image: "/images/a.png" } },
+      publicFiles: ["images/a.png"],
+    });
+    expect(fileOf(without, "blog/a/index.html")).toBe(" ");
+    const missing = built({
+      templates,
+      config: { site: { ...site, image: "/images/a.png" } },
+      publicFiles: ["images/a.png"],
+    });
+    expect(fileOf(missing, "404.html")).toBe(" ");
+  });
+
+  it("checks that site.image is a file of the site, and reports it in the config", () => {
+    expect(
+      problemsOf({
+        config: { site: { ...site, image: "/images/gone.png" }, configFile: "site.config.ts" },
+      }),
+    ).toMatchObject([
+      {
+        code: CoreCodes.brokenLink,
+        message: '"/images/gone.png" doesn\'t lead to a page or a file of the site',
+        span: { file: "site.config.ts" },
+      },
+    ]);
   });
 });
