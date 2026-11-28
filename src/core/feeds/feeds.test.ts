@@ -4,8 +4,13 @@ import { minimal, plainTheme } from "../test-helpers.ts";
 
 type Content = Readonly<Record<string, string>>;
 
-function built(content: Content, config: SiteConfig): BuiltSite {
-  const result = buildSite({ content, templates: plainTheme, config });
+function built(content: Content, config: SiteConfig, publicFiles?: readonly string[]): BuiltSite {
+  const result = buildSite({
+    content,
+    templates: plainTheme,
+    config,
+    ...(publicFiles === undefined ? {} : { publicFiles }),
+  });
   if (!result.ok) throw new Error(result.error.map((problem) => problem.message).join("\n"));
   return result.value;
 }
@@ -22,7 +27,7 @@ function problemsOf(content: Content, config: SiteConfig) {
 const site = { title: "Ada's notes", url: "https://example.com" };
 
 describe("the site URL", () => {
-  it("leaves the feed and the sitemap out without it, with a warning", () => {
+  it("leaves the feed, the sitemap and link previews out without it, with a warning", () => {
     const result = built({ "blog/a.md": minimal.post }, { site: { title: "A" } });
     expect(result.files.map((file) => file.path)).not.toContain("sitemap.xml");
     expect(result.files.map((file) => file.path)).not.toContain("feed.xml");
@@ -30,7 +35,8 @@ describe("the site URL", () => {
       {
         code: CoreCodes.noSiteUrl,
         severity: "warning",
-        message: "the feed and the sitemap are left out, because they need the address of the site",
+        message:
+          "the feed, the sitemap and link previews are left out, because they need the address of the site",
         hint: 'add `site: { url: "https://example.com" }` to the config',
         span: { file: "gensane.config.ts", start: { line: 1, column: 1 } },
       },
@@ -225,5 +231,28 @@ describe("the sitemap", () => {
     expect(fileOf({ "blog/a.md": post }, { site }, "feed.xml")).toContain(
       "<published>2026-03-07T00:00:00Z</published>",
     );
+  });
+});
+
+const robotsOf = (config: SiteConfig, publicFiles?: readonly string[]) =>
+  built({}, config, publicFiles).files.find((file) => file.path === "robots.txt")?.content;
+
+describe("robots.txt", () => {
+  it("lets every crawler in, and points at the sitemap", () => {
+    expect(robotsOf({ site })).toBe(
+      "User-agent: *\nAllow: /\n\nSitemap: https://example.com/sitemap.xml\n",
+    );
+  });
+
+  it("is left out without the address of the site, like the sitemap it points at", () => {
+    expect(robotsOf({ site: { title: "A" } })).toBeUndefined();
+  });
+
+  it("is left out when the site has its own in public/, which is copied instead", () => {
+    expect(robotsOf({ site }, ["robots.txt"])).toBeUndefined();
+  });
+
+  it("is left out for a site under a path, since crawlers only read the one at the root of a host", () => {
+    expect(robotsOf({ site: { url: "https://ada.github.io/notes/" } })).toBeUndefined();
   });
 });

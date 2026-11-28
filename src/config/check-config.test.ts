@@ -189,6 +189,7 @@ describe("values of the wrong kind", () => {
     [{ site: { title: 5 } }, '"site.title" must be text, but 5 is a number'],
     [{ site: { url: true } }, '"site.url" must be text, but true is true or false'],
     [{ site: { description: ["a"] } }, '"site.description" must be text, but it is a list'],
+    [{ site: { image: 7 } }, '"site.image" must be text, but 7 is a number'],
     [{ site: { title: {} } }, '"site.title" must be text, but it is a group of settings'],
     [{ site: { github: 5 } }, '"site.github" must be text, but 5 is a number'],
     [{ llms: "yes" }, '"llms" must be true or false, but "yes" is text'],

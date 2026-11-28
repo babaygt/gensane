@@ -669,6 +669,69 @@ describe("analytics and the site's own head", () => {
   });
 });
 
+describe("link previews", () => {
+  it("describes a post for the sites it is shared on, with its cover as the picture", async () => {
+    const head = headOf(pageOf(await build(), "blog/hello/index.html"));
+    expect(head).toContain(
+      [
+        '<link rel="canonical" href="https://example.com/blog/hello/">',
+        '<meta property="og:type" content="article">',
+        '<meta property="og:url" content="https://example.com/blog/hello/">',
+        '<meta property="og:title" content="Hello">',
+        '<meta property="og:site_name" content="Ada&#39;s notes">',
+        '<meta property="og:description" content="About Hello">',
+        '<meta property="og:image" content="https://example.com/images/diagram.png">',
+        '<meta name="twitter:card" content="summary_large_image">',
+      ].join("\n"),
+    );
+  });
+
+  it("names the site on the home page, with its description, and a small card without a picture", async () => {
+    const head = headOf(pageOf(await build(), "index.html"));
+    expect(head).toContain('<meta property="og:type" content="website">');
+    expect(head).toContain('<meta property="og:title" content="Ada&#39;s notes">');
+    expect(head).toContain('<meta property="og:description" content="Notes">');
+    expect(head).toContain('<meta name="twitter:card" content="summary">');
+    expect(head).not.toContain("og:image");
+  });
+
+  it("uses site.image for the pages without a cover", async () => {
+    const built = await build({}, false, { ...SITE, image: "/images/diagram.png" });
+    const head = headOf(pageOf(built, "projects/index.html"));
+    expect(head).toContain(
+      '<meta property="og:image" content="https://example.com/images/diagram.png">',
+    );
+    expect(head).toContain('<meta name="twitter:card" content="summary_large_image">');
+  });
+
+  it("describes the picture with coverAlt, when the post has it", async () => {
+    const more = {
+      "blog/2026-11-20-picture.md":
+        "---\ntitle: Picture\ndate: 2026-11-20\ncover: /images/diagram.png\ncoverAlt: A diagram of the build\n---\nText.\n",
+    };
+    const head = headOf(
+      pageOf(await build({}, false, SITE, undefined, more), "blog/picture/index.html"),
+    );
+    expect(head).toContain(
+      '<meta property="og:image" content="https://example.com/images/diagram.png">\n<meta property="og:image:alt" content="A diagram of the build">',
+    );
+    expect(headOf(pageOf(await build(), "blog/hello/index.html"))).not.toContain("og:image:alt");
+  });
+
+  it("leaves them out of the page for missing pages, and out of every page without site.url", async () => {
+    expect(headOf(pageOf(await build(), "404.html"))).not.toMatch(/canonical|og:|twitter:/);
+    const without = await build({}, false, { title: "Ada's notes" });
+    for (const { content } of pagesOf(without))
+      expect(headOf(content)).not.toMatch(/canonical|og:|twitter:/);
+  });
+
+  it("writes robots.txt with the address of the sitemap", async () => {
+    expect(pageOf(await build(), "robots.txt")).toBe(
+      "User-agent: *\nAllow: /\n\nSitemap: https://example.com/sitemap.xml\n",
+    );
+  });
+});
+
 describe("asking before Google Analytics counts a visit", () => {
   it("loads only the bar's script and styles by default, not Google's, on every page", async () => {
     const built = await buildWith({ google: "G-ABC123DEF4" });

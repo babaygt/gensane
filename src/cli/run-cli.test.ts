@@ -85,6 +85,7 @@ describe("gensane build", () => {
       "blog/index.html",
       "feed.xml",
       "index.html",
+      "robots.txt",
       "search-index.json",
       "search/index.html",
       "sitemap.xml",
@@ -159,7 +160,7 @@ describe("gensane build", () => {
     expect(run.code).toBe(ExitCode.success);
     expect(run.errors.split("\n\n").map((problem) => problem.split("\n")[0])).toEqual([
       'warning[GS506]: "site.titel" is not a known setting',
-      "warning[GS411]: the feed and the sitemap are left out, because they need the address of the site",
+      "warning[GS411]: the feed, the sitemap and link previews are left out, because they need the address of the site",
     ]);
   });
 
