@@ -9,7 +9,9 @@ changed with the [`theme` settings](config.md#theme), and any part of it can be 
 - **Every page:** the site's title, a menu of the blog, projects, talks and about pages the site has, a search button, a switch
   between light and dark (a moon or a sun) when the site follows the reader's system, and a footer with the profiles, the year and
   the feed. Its icon in the browser's tab is the first letter of the title in the accent color, unless `public/` has a
-  `favicon.svg`, `favicon.png` or `favicon.ico`. The scripts of [`analytics`](config.md#analytics) and the site's own
+  `favicon.svg`, `favicon.png` or `favicon.ico`. With [`site.url`](config.md#site), the head describes the page for the sites
+  it is shared on, such as LinkedIn, Slack or Discord: its title, description and full address, and as the picture the page's
+  `cover` (described by `coverAlt`) or else `site.image`. The scripts of [`analytics`](config.md#analytics) and the site's own
   [`head.html`](folders.md#headhtml) go at the end of the head; with Google Analytics, a bar at the bottom asks first, and the
   footer has **Cookie settings**.
 - **The home page:** the author's name, picture (`site.author.avatar`) and profile links, then the parts of the settings.

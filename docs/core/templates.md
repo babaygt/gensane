@@ -16,6 +16,8 @@ when there is nothing, so `{% if previous %}` works on every page.
 | `search`      | Every page   | The address of the search page, `/search/`, when the site has one                  |
 | `favicon`     | Every page   | The address of the site's icon: its own `favicon.svg`, `favicon.png` or `favicon.ico` in `public/`, or else one made from the first letter of `site.title` |
 | `analytics`   | Every page   | The IDs of [`analytics`](../cli/config.md#analytics): `google`, `plausible` and `cloudflare`, the ones the config names, and `consent`: whether to ask before Google loads, true when the config has `google` and doesn't say `consent: false` |
+| `canonical`   | Every page but the one for missing pages | The full address of the page, such as `https://example.com/blog/hello/`, when the config has `site.url` |
+| `previewImage` | Every page but the one for missing pages | The full address of the page's picture where a link to it is shared: its `cover`, or else `site.image`, when the config has `site.url` |
 | `head`        | Every page   | The site's own [`head.html`](../cli/folders.md#headhtml), as HTML that is printed as it is, when the site has one |
 | `today`       | Every page   | The day of the build, as a date for the `date` filter, such as `{{ today \| date("yyyy") }}` |
 | `pagination`  | List pages   | `items`, `current`, `total`, `previousUrl` and `nextUrl`                           |

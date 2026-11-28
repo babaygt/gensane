@@ -1,8 +1,8 @@
 # Feed and sitemap
 
 A site with an address in `site.url` also gets `feed.xml`, an [Atom](https://www.rfc-editor.org/rfc/rfc4287) feed that readers can
-follow, and `sitemap.xml`, a [sitemap](https://www.sitemaps.org/protocol.html) for search engines. Both need full addresses, so without
-`site.url` they are left out with a [warning](diagnostics.md).
+follow, `sitemap.xml`, a [sitemap](https://www.sitemaps.org/protocol.html) for search engines, and `robots.txt`, which points
+search engines at the sitemap. They need full addresses, so without `site.url` they are left out with a [warning](diagnostics.md).
 
 ## The feed
 
@@ -87,6 +87,20 @@ updated: 2026-11-20
 ```
 
 An address with a path, as on GitHub Pages, works: the URL of each page is added to it.
+
+## robots.txt
+
+`robots.txt` lets every search engine read every page, and gives the address of the sitemap:
+
+```text robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+A site with its own `robots.txt` in `public/` gets that one instead. A site under a path, such as `https://ada.github.io/notes/`,
+gets none, because search engines read `robots.txt` only at the root of a host, which belongs to someone else.
 
 ## Drafts
 

@@ -69,6 +69,7 @@ blog/hello/index.html
 blog/index.html
 feed.xml
 index.html
+robots.txt
 search-index.json
 search/index.html
 sitemap.xml

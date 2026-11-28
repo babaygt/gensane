@@ -23,7 +23,7 @@ const SETTINGS = ["site", "perPage", "markdown", "filters", "theme", "llms", "na
 const NAV_ITEM_SETTINGS = ["title", "url"];
 /** A page of the site, or an address on another site; a relative address has no page to start from. */
 const NAV_URL = /^(?:\/|https:\/\/|http:\/\/|mailto:)/;
-const SITE_SETTINGS = ["title", "url", "description", "author"];
+const SITE_SETTINGS = ["title", "url", "description", "author", "image"];
 /** The profiles the default theme shows as icons. Known here, so a misspelled one gets a warning. */
 const PROFILES = ["github", "gitlab", "codeberg", "mastodon", "bluesky", "linkedin", "email"];
 const MARKDOWN_SETTINGS = ["rawHtml", "headingIds", "highlight"];

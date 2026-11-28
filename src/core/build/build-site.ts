@@ -156,6 +156,7 @@ export function buildSite(input: SiteInput): Result<BuiltSite, readonly Diagnost
     config.site ?? {},
     graph.value.graph,
     config.configFile ?? "gensane.config.ts",
+    input.publicFiles ?? [],
   );
   // The site's own icon wins, then the theme's, and only then one is made.
   const ownFavicon =
@@ -180,6 +181,7 @@ export function buildSite(input: SiteInput): Result<BuiltSite, readonly Diagnost
     nav: config.nav,
     analytics: config.analytics,
     head: input.head,
+    address: siteAddressOf(config.site?.["url"]),
   });
   const files: OutputFile[] = [];
   const problems: Diagnostic[] = [...warnings];
@@ -209,6 +211,7 @@ export function buildSite(input: SiteInput): Result<BuiltSite, readonly Diagnost
       ),
     );
   }
+  const siteImage = config.site?.["image"];
   const hasSearch = graph.value.graph.routes.some((route) => route.kind === "search");
   const allFiles = [
     ...files,
@@ -229,9 +232,9 @@ export function buildSite(input: SiteInput): Result<BuiltSite, readonly Diagnost
     files: new Map(allFiles.map((file) => [file.path, file.content])),
     publicFiles: input.publicFiles ?? [],
     themeAssets: input.themeAssets ?? [],
-    navigation: {
+    fromConfig: {
       file: config.configFile ?? "gensane.config.ts",
-      urls: variables.menuUrls,
+      urls: [...variables.menuUrls, ...(typeof siteImage === "string" ? [siteImage] : [])],
     },
   });
   // Links are checked as they are written; the path of the site is added to the finished pages only.

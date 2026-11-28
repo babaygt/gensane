@@ -413,7 +413,7 @@ shown by `gensane check` only. All the others are errors. Problems from the othe
 | GS408 | Site             | A tag has nothing to use in a URL                             |
 | GS409 | Site             | Two spellings of a tag are listed together (warning)          |
 | GS410 | Rendering        | The theme has no template for a page                          |
-| GS411 | Feed and sitemap | There is no `site.url`, so they are left out (warning)        |
+| GS411 | Feed and sitemap | There is no `site.url`, so they and link previews are left out (warning) |
 | GS412 | Feed and sitemap | `site.url` isn't a full address                               |
 | GS413 | Links            | A link or image leads nowhere                                 |
 | GS414 | Links            | A link leads to a part of a page that doesn't exist (warning) |
@@ -473,7 +473,7 @@ The site has a page that needs a template the theme doesn't have. It is reported
 
 #### GS411
 
-A warning: without the address of the site, the feed and the sitemap can't use full URLs, so they are left out. The config has no line numbers, so the problem points at the start of the config file.
+A warning: without the address of the site, the feed, the sitemap, `robots.txt` and the link previews of the default theme can't use full URLs, so they are left out. The config has no line numbers, so the problem points at the start of the config file.
 
 #### GS412
 

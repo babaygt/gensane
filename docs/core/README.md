@@ -73,7 +73,7 @@ exact position and a hint. Warnings never stop a build.
 | [Content](content.md)               | How files become entries: types, URLs, excerpts, reading time, drafts  |
 | [Site](site.md)                     | Every page the site has, the order of lists, tags and pagination       |
 | [Templates](templates.md)           | What each template is given                                            |
-| [Feed and sitemap](feeds.md)        | The Atom feed and the sitemap                                          |
+| [Feed and sitemap](feeds.md)        | The Atom feed, the sitemap and robots.txt                              |
 | [Links](links.md)                   | How links and images are checked                                       |
 | [Architecture](architecture.md)     | How the steps fit together, with diagrams                              |
 | [Problems](diagnostics.md)          | Every error and warning, with an example and a fix                     |

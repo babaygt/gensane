@@ -68,7 +68,7 @@ import { defineConfig } from "@gensane/cli";
 export default defineConfig({
   site: {
     title: "My site",
-    // url: "https://example.com", the address of the site, which the feed and the sitemap need
+    // url: "https://example.com", the address of the site, which the feed, the sitemap and link previews need
   },
   theme: {
     palette: "default",
@@ -100,7 +100,7 @@ export default defineConfig({
 }
 ```
 
-The site builds as it is. Until the config has the site's address, the build warns that the feed and the sitemap are left out
+The site builds as it is. Until the config has the site's address, the build warns that the feed, the sitemap and link previews are left out
 ([GS411](../core/diagnostics.md#gs411)); the comment in the config shows where the address goes.
 
 The test suite builds and checks the sites `init` makes, with every default and with many kinds of answers, so a new site always

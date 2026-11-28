@@ -26,10 +26,12 @@ export interface GensaneConfig {
 
 export interface SiteSettings {
   readonly title?: string;
-  /** The full address, such as `https://example.com`. The feed and the sitemap need it. */
+  /** The full address, such as `https://example.com`. The feed, the sitemap and link previews need it. */
   readonly url?: string;
   readonly description?: string;
   readonly author?: string | Author;
+  /** The picture of a link to a page without a `cover`, where it is shared, such as `/images/card.png`. */
+  readonly image?: string;
   /** A GitHub user name, shown by the default theme as an icon link, as are the profiles below. */
   readonly github?: string;
   /** A GitLab user name. */
