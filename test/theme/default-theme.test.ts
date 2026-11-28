@@ -718,6 +718,25 @@ describe("link previews", () => {
     expect(headOf(pageOf(await build(), "blog/hello/index.html"))).not.toContain("og:image:alt");
   });
 
+  it("doesn't describe site.image with the coverAlt of a post that has no cover", async () => {
+    const more = {
+      "blog/2026-11-20-alone.md":
+        "---\ntitle: Alone\ndate: 2026-11-20\ncoverAlt: A picture that isn't there\n---\nText.\n",
+    };
+    const built = await build(
+      {},
+      false,
+      { ...SITE, image: "/images/diagram.png" },
+      undefined,
+      more,
+    );
+    const head = headOf(pageOf(built, "blog/alone/index.html"));
+    expect(head).toContain(
+      '<meta property="og:image" content="https://example.com/images/diagram.png">',
+    );
+    expect(head).not.toContain("og:image:alt");
+  });
+
   it("leaves them out of the page for missing pages, and out of every page without site.url", async () => {
     expect(headOf(pageOf(await build(), "404.html"))).not.toMatch(/canonical|og:|twitter:/);
     const without = await build({}, false, { title: "Ada's notes" });
