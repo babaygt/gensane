@@ -1105,6 +1105,15 @@ describe("link previews", () => {
     expect(fileOf(other, "blog/a/index.html")).toContain(" https://cdn.example.org/a.png");
   });
 
+  it("reads a cover that starts with // as an address on another site", () => {
+    const result = built({
+      content: { "blog/a.md": withCover("//cdn.example.org/a.png") },
+      templates,
+      config: { site },
+    });
+    expect(fileOf(result, "blog/a/index.html")).toContain(" https://cdn.example.org/a.png");
+  });
+
   it("uses site.image for a page without a cover, and the cover over it", () => {
     const content = { "blog/a.md": minimal.post, "blog/b.md": withCover("/images/a.png") };
     const result = built({
@@ -1146,6 +1155,15 @@ describe("link previews", () => {
       publicFiles: ["images/a.png"],
     });
     expect(fileOf(missing, "404.html")).toBe(" ");
+  });
+
+  it("gives no picture for a site.image that isn't text, which the config check reports", () => {
+    const result = built({
+      content: { "blog/a.md": minimal.post },
+      templates,
+      config: { site: { ...site, image: 7 } },
+    });
+    expect(fileOf(result, "blog/a/index.html")).toBe("https://example.com/blog/a/ ");
   });
 
   it("checks that site.image is a file of the site, and reports it in the config", () => {
