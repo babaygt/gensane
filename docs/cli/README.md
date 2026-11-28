@@ -55,6 +55,7 @@ assets/theme.js
 blog/hello-world/index.html
 blog/index.html
 index.html
+robots.txt
 search-index.json
 search/index.html
 sitemap.xml

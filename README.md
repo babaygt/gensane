@@ -35,7 +35,7 @@ Then write Markdown: posts in `content/blog/`, projects, talks, experience and e
 - **Markdown as GitHub writes it**: tables, task lists, footnotes, callouts, and [colors in code](docs/highlight/README.md) at build
   time.
 - **Search** that finds as you type, with no server, and a table of contents on long posts.
-- **An Atom feed, a sitemap and tags**, and [broken links that stop the build](docs/core/links.md), with the line they are on.
+- **An Atom feed, a sitemap, tags and link previews** for the sites your posts are shared on, and [broken links that stop the build](docs/core/links.md), with the line they are on.
 - **Publishing on GitHub Pages, Cloudflare or Netlify** with one file, which [`gensane deploy init`](docs/cli/deploy.md) writes.
 - **A skill for coding agents** such as Claude Code and Codex, so they know how a gensane site works and check their work
   ([Working with coding agents](docs/guides/coding-agents.md)).

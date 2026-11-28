@@ -51,14 +51,15 @@ or an object instead.
 
 ### `site`
 
-What every template sees as `site`. Four settings are known, with the profiles below, and any other is passed on to the templates.
+What every template sees as `site`. Five settings are known, with the profiles below, and any other is passed on to the templates.
 
 | Setting       | What it is                                                                                         |
 | ------------- | -------------------------------------------------------------------------------------------------- |
 | `title`       | The name of the site, also the title of the feed                                                   |
-| `url`         | The full address, such as `https://example.com`. The [feed and the sitemap](../core/feeds.md) need it |
+| `url`         | The full address, such as `https://example.com`. The [feed, the sitemap, `robots.txt`](../core/feeds.md) and link previews need it |
 | `description` | The subtitle of the feed                                                                           |
 | `author`      | A name, or `{ name: "...", avatar: "/images/me.jpg" }`; the default theme shows the picture on the home page |
+| `image`       | The picture of a link to the site where it is shared, such as `/images/card.png`, for pages without a `cover` of their own. It must be a file of the site; use PNG or JPEG, about 1200 × 630, since most of those sites don't show SVG |
 
 The default theme also shows these profiles, as icon links on the home page and in the footer. Each is text:
 
@@ -110,7 +111,7 @@ warning[GS506]: "site.titel" is not a known setting
   │
   = hint: did you mean "title"? Other settings of the site are fine, for the templates
 
-warning[GS411]: the feed and the sitemap are left out, because they need the address of the site
+warning[GS411]: the feed, the sitemap and link previews are left out, because they need the address of the site
   ┌─ gensane.config.ts
   │
   = hint: add `site: { url: "https://example.com" }` to the config
@@ -143,7 +144,7 @@ date: 2026-11-17
 
 ```console
 $ gensane build
-warning[GS411]: the feed and the sitemap are left out, because they need the address of the site
+warning[GS411]: the feed, the sitemap and link previews are left out, because they need the address of the site
   ┌─ gensane.config.ts
   │
   = hint: add `site: { url: "https://example.com" }` to the config

@@ -49,6 +49,7 @@ blog/index.html
 feed.xml
 images/me.png
 index.html
+robots.txt
 search-index.json
 search/index.html
 sitemap.xml
@@ -178,6 +179,7 @@ assets/theme.js
 blog/index.html
 blog/soon/index.html
 index.html
+robots.txt
 search-index.json
 search/index.html
 sitemap.xml
@@ -222,6 +224,7 @@ assets/settings.css
 assets/style.css
 assets/theme.js
 index.html
+robots.txt
 sitemap.xml
 ```
 

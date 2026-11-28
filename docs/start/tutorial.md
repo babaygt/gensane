@@ -61,7 +61,7 @@ npm install
 ```console
 $ cd my-site
 $ gensane dev
-warning[GS411]: the feed and the sitemap are left out, because they need the address of the site
+warning[GS411]: the feed, the sitemap and link previews are left out, because they need the address of the site
   ┌─ gensane.config.ts
   │
   = hint: add `site: { url: "https://example.com" }` to the config
@@ -103,7 +103,7 @@ Checked 11 pages in 30 ms, with no warnings.
 ```
 
 `check` does everything a build does except write the site, so it is the quickest way to know that all is well. With the address,
-the feed and the sitemap are made too. Your name and a GitHub icon are now on the home page; [the config](../cli/config.md#site)
+the feed, the sitemap and link previews are made too. Your name and a GitHub icon are now on the home page; [the config](../cli/config.md#site)
 lists every profile it can show, and [the palettes](../cli/config.md#theme) the colors.
 
 The home page's own text is in `content/index.md`:

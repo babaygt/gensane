@@ -65,7 +65,7 @@ function config({ title, author, url, palette, sections }: Answers): string {
   const site = [
     `    title: ${quoted(title)},`,
     url === ""
-      ? '    // url: "https://example.com", the address of the site, which the feed and the sitemap need'
+      ? '    // url: "https://example.com", the address of the site, which the feed, the sitemap and link previews need'
       : `    url: ${quoted(url)},`,
     ...(author === "" ? [] : [`    author: ${quoted(author)},`]),
   ];

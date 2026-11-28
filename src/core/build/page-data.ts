@@ -5,6 +5,7 @@ import type { ContentEntry, EntryOf } from "../content/entries.ts";
 import type { Analytics, NavItem } from "./build-site.ts";
 import type { Collections } from "../site/collections.ts";
 import type { Theme } from "../theme/theme-settings.ts";
+import { type SiteAddress, absoluteUrl } from "../feeds/site-address.ts";
 import { compareDates } from "../site/order.ts";
 import type { Pagination, Route, RouteKind, Tag } from "../site/routes.ts";
 import {
@@ -47,6 +48,8 @@ export interface VariableSources {
   readonly analytics: Analytics | undefined;
   /** The site's own HTML for `<head>`, if it has some. */
   readonly head: string | undefined;
+  /** The address of the site, when the config has a valid one: link previews need full addresses. */
+  readonly address: SiteAddress | undefined;
 }
 
 /** `/uses` → `/uses/`, as the page's own address is written. A file, such as `/cv.pdf`, stays as it is. */
@@ -64,6 +67,12 @@ function pageAddress(url: string): string {
 function currentOf(item: string, page: string): "page" | "true" | false {
   if (item === page) return "page";
   return item !== "/" && page.startsWith(item) ? "true" : false;
+}
+
+/** A link as a full address: from the root of the site, from the page it is on, or on another site as it is. */
+function fullAddress(address: SiteAddress, link: string, page: string): string {
+  if (link.startsWith("/") && !link.startsWith("//")) return absoluteUrl(address, link);
+  return new URL(link, absoluteUrl(address, page)).href;
 }
 
 /**
@@ -91,6 +100,7 @@ export class TemplateVariables {
   readonly #collections: TemplateData;
   readonly #analytics: TemplateData;
   readonly #head: SafeHtml | undefined;
+  readonly #address: SiteAddress | undefined;
 
   constructor({
     site,
@@ -103,7 +113,9 @@ export class TemplateVariables {
     nav,
     analytics,
     head,
+    address,
   }: VariableSources) {
+    this.#address = address;
     this.#favicon = favicon;
     // Templates see whether the page asks before Google counts a visit: only Google needs it, and it
     // asks unless the config says no.
@@ -152,6 +164,7 @@ export class TemplateVariables {
       favicon: this.#favicon,
       analytics: this.#analytics,
       head: this.#head,
+      ...this.#preview(route),
       today: this.#today,
       collections: this.#collections,
       page: this.#pageOf(route),
@@ -175,6 +188,24 @@ export class TemplateVariables {
             }))
           : undefined,
       folder: route.kind === "page" ? this.#folder(route.section, route.page) : undefined,
+    };
+  }
+
+  /**
+   * The full address of the page and of its picture, for link previews: its cover, else `site.image`.
+   * The page for missing pages is shown at any address, so it has neither.
+   */
+  #preview(route: Route): { canonical: string | undefined; previewImage: string | undefined } {
+    const address = this.#address;
+    if (address === undefined || route.kind === "not-found")
+      return { canonical: undefined, previewImage: undefined };
+    const entry = "page" in route ? route.page : undefined;
+    const cover = entry !== undefined && "cover" in entry.fields ? entry.fields.cover : undefined;
+    const siteImage = this.#site["image"];
+    const image = cover ?? (typeof siteImage === "string" ? siteImage : undefined);
+    return {
+      canonical: absoluteUrl(address, route.url),
+      previewImage: image === undefined ? undefined : fullAddress(address, image, route.url),
     };
   }
 

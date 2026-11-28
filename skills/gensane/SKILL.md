@@ -140,7 +140,8 @@ export default defineConfig({
 });
 ```
 
-- `site.url` is the full address; the feed and the sitemap need it (otherwise warning GS411).
+- `site.url` is the full address; the feed, the sitemap, `robots.txt` and link previews need it (otherwise warning GS411).
+  `site.image` is the picture of a shared link for pages without a `cover`.
 - Profiles shown as icons: `github`, `gitlab`, `codeberg`, `mastodon` (the whole address), `bluesky`, `linkedin`, `email`.
 - `theme`: `palette` (`default`, `paper`, `nord`, `solarized`, `gruvbox`, `midnight`), `colorScheme`, `accent`, `font`, `width`,
   `blog.layout` (`list` or `grid`), `blog.cover`, `home.sections`, `toc`.
