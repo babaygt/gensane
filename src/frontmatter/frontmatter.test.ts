@@ -178,6 +178,21 @@ describe("quoted strings", () => {
     expect(data(yaml)).toEqual({ a: expected });
   });
 
+  // Only \n and \r end a line in YAML; these two are text. JavaScript's `.` doesn't match them.
+  it.each([
+    ["U+2028 in double quotes", 'a: "\u2028"', "\u2028"],
+    ["U+2029 in double quotes", 'a: "x\u2029y"', "x\u2029y"],
+    ["U+2028 in single quotes", "a: 'x\u2028y'", "x\u2028y"],
+    ["U+2028 without quotes", "a: x\u2028y", "x\u2028y"],
+    ["U+2028 in a list", 'a: ["\u2028"]', ["\u2028"]],
+  ])("keeps the line and paragraph separators as text: %s", (_, yaml, expected) => {
+    expect(data(yaml)).toEqual({ a: expected });
+  });
+
+  it("keeps a separator in a map in a list, and reads the lines after it", () => {
+    expect(data('a:\n  - b: "\u2028"\nc: 1')).toEqual({ a: [{ b: "\u2028" }], c: 1 });
+  });
+
   it.each([
     [String.raw`a: "open`, FrontmatterCodes.unterminatedString],
     ["a: 'open", FrontmatterCodes.unterminatedString],

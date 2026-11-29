@@ -74,6 +74,11 @@ describe("matchAtxHeading", () => {
   ])("rejects %j (%s)", (text) => {
     expect(matchAtxHeading(text)).toBeUndefined();
   });
+
+  // Only \n and \r end a line; these two are text. JavaScript's `.` doesn't match them.
+  it("keeps U+2028 and U+2029 in a heading as text", () => {
+    expect(matchAtxHeading("# A\u2028B\u2029C")).toEqual({ level: 1, content: "A\u2028B\u2029C" });
+  });
 });
 
 describe("matchFenceOpen", () => {
@@ -97,6 +102,15 @@ describe("matchFenceOpen", () => {
     ["a```", "not at the start"],
   ])("rejects %j (%s)", (text) => {
     expect(matchFenceOpen(text)).toBeUndefined();
+  });
+
+  it("keeps U+2028 and U+2029 in the info string as text", () => {
+    expect(matchFenceOpen("```ts\u2028x\u2029y")).toEqual({
+      character: "`",
+      length: 3,
+      indent: 0,
+      infoString: "ts\u2028x\u2029y",
+    });
   });
 });
 
