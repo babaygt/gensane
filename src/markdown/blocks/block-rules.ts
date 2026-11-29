@@ -23,7 +23,8 @@ export interface AtxHeadingMatch {
 }
 
 // 1-6 `#`, then end of line or whitespace + content. The required space rejects `#hashtag`.
-const ATX_HEADING = /^ {0,3}(#{1,6})(?:[ \t]+(.*))?$/;
+// `s`, because `.` alone doesn't match U+2028 and U+2029, which Markdown reads as text. A line has no \n or \r left in it.
+const ATX_HEADING = /^ {0,3}(#{1,6})(?:[ \t]+(.*))?$/s;
 // Optional closing `#`s (`## Title ##`). They need whitespace before them, so `# C#` stays.
 const ATX_CLOSING_SEQUENCE = /(?:^|[ \t]+)#+[ \t]*$/;
 
@@ -55,7 +56,8 @@ export interface FenceOpen {
 }
 
 // Groups: (indent) (3+ backticks OR 3+ tildes, never mixed) (info string).
-const FENCE_OPEN = /^( {0,3})(`{3,}|~{3,})(.*)$/;
+// `s` as for headings.
+const FENCE_OPEN = /^( {0,3})(`{3,}|~{3,})(.*)$/s;
 // Same shape, but only whitespace may follow: a closing fence has no info string.
 const FENCE_CLOSE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/;
 

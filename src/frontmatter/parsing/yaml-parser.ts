@@ -37,7 +37,8 @@ export function parseYamlSubset(
   return new YamlParser(lines, file, start).parse();
 }
 
-const ENTRY = /^([A-Za-z_][\w.-]*):(?:[ \t]+(.*))?$/;
+// `s`, because `.` alone doesn't match U+2028 and U+2029, which YAML reads as text. A line has no \n or \r left in it.
+const ENTRY = /^([A-Za-z_][\w.-]*):(?:[ \t]+(.*))?$/s;
 const MISSING_SPACE = /^[A-Za-z_][\w.-]*:\S/;
 
 function isListItem(text: string): boolean {
