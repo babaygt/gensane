@@ -286,6 +286,7 @@ it("a site folder goes through buildSite into the output folder", async () => {
     "404.html",
     "assets/settings.css",
     "assets/style.css",
+    "blog/archive/index.html",
     "blog/hello/index.html",
     "blog/index.html",
     "images/me.png",

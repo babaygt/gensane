@@ -102,3 +102,39 @@ describe("site properties", () => {
     );
   });
 });
+
+describe("the archive", () => {
+  const dated = fc.array(
+    fc.record({
+      year: fc.integer({ min: 2018, max: 2026 }),
+      month: fc.integer({ min: 1, max: 12 }),
+      day: fc.integer({ min: 1, max: 28 }),
+    }),
+    { minLength: 1, maxLength: 30 },
+  );
+
+  it("has every post once, in the order of the blog, each under the year of its date, the newest year first", () => {
+    fc.assert(
+      fc.property(dated, (dates) => {
+        const content = Object.fromEntries(
+          dates.map(({ year, month, day }, index) => [
+            `blog/p${index}.md`,
+            `---\ntitle: P${index}\ndate: ${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}\n---\n`,
+          ]),
+        );
+        const result = buildSiteGraph(loaded(content));
+        if (!result.ok) throw new Error(result.error[0]?.message);
+        const { routes, collections } = result.value.graph;
+        const [archive] = ofKind(routes, "archive");
+        const years = archive?.years ?? [];
+        expect(years.flatMap(({ posts }) => posts)).toEqual(collections.posts);
+        for (const { year, posts } of years) {
+          expect(posts.length).toBeGreaterThan(0);
+          for (const entry of posts) expect(entry.fields.date.year).toBe(year);
+        }
+        const numbers = years.map(({ year }) => year);
+        expect(numbers).toEqual([...new Set(numbers)].toSorted((a, b) => b - a));
+      }),
+    );
+  });
+});

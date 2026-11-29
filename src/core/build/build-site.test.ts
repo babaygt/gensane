@@ -51,6 +51,7 @@ describe("output files", () => {
       "404.html",
       "about/index.html",
       "assets/settings.css",
+      "blog/archive/index.html",
       "blog/hello/index.html",
       "blog/index.html",
       "index.html",
@@ -899,13 +900,13 @@ describe("navigation and the feed", () => {
 
   it("gives the addresses of the lists the site has, whatever the menu is", () => {
     const content = { "blog/a.md": minimal.post, "talks/a.md": minimal.talk };
-    const lists = "{{ lists.blog }}|{{ lists.projects }}|{{ lists.talks }}";
+    const lists = "{{ lists.blog }}|{{ lists.archive }}|{{ lists.projects }}|{{ lists.talks }}";
     const site = built({
       content,
       templates: { ...plainTheme, "home.html": lists },
       config: { nav: [{ title: "Talks", url: "/talks/" }] },
     });
-    expect(fileOf(site, "index.html")).toBe("/blog/||/talks/");
+    expect(fileOf(site, "index.html")).toBe("/blog/|/blog/archive/||/talks/");
   });
 
   it("checks that each page of the menu is there, and points at the config", () => {
@@ -1178,5 +1179,29 @@ describe("link previews", () => {
         span: { file: "site.config.ts" },
       },
     ]);
+  });
+});
+
+describe("the archive", () => {
+  const archive =
+    "{{ page.title }}: {% for group in years %}{{ group.year }} ({{ group.count }}){% for post in group.posts %} {{ post.title }}{% endfor %}; {% endfor %}";
+  const templates = { ...plainTheme, "archive.html": archive, "home.html": "{{ years }}" };
+
+  it("gives the archive every post by year, newest first, with how many each year has", () => {
+    const content = {
+      "blog/a.md": "---\ntitle: First\ndate: 2024-03-01\n---\n",
+      "blog/b.md": "---\ntitle: Second\ndate: 2025-01-05\n---\n",
+      "blog/c.md": "---\ntitle: Third\ndate: 2025-07-20\n---\n",
+    };
+    expect(fileOf(built({ content, templates }), "blog/archive/index.html")).toBe(
+      "Archive: 2025 (2) Third Second; 2024 (1) First; ",
+    );
+  });
+
+  it("gives years only to the archive, and no archive to a site without posts", () => {
+    const withPosts = built({ content: { "blog/a.md": minimal.post }, templates });
+    expect(fileOf(withPosts, "index.html")).toBe("");
+    const without = built({ content: { "pages/a.md": minimal.page }, templates });
+    expect(fileOf(without, "blog/archive/index.html")).toBeUndefined();
   });
 });

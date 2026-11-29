@@ -182,6 +182,7 @@ describe("the default theme", () => {
       "404.html",
       "about/index.html",
       "blog/again/index.html",
+      "blog/archive/index.html",
       "blog/hello/index.html",
       "blog/index.html",
       "blog/page/2/index.html",
@@ -666,6 +667,51 @@ describe("analytics and the site's own head", () => {
       expect(headOf(content)).toMatch(
         /cloudflareinsights[^\n]*\n<meta name="google-site-verification" content="abc">\n<\/head>$/,
       );
+  });
+});
+
+describe("the archive", () => {
+  const older = {
+    "blog/2025-03-02-older.md": "---\ntitle: Older\ndate: 2025-03-02\n---\nText.\n",
+  };
+
+  it("lists every post under its year, newest first, with its day", async () => {
+    const archive = pageOf(
+      await build({}, false, SITE, undefined, older),
+      "blog/archive/index.html",
+    );
+    const main = archive.slice(archive.indexOf("<main"), archive.indexOf("</main>"));
+    expect(main).toContain("<h1>Archive</h1>");
+    expect(main.indexOf("<h2>2026")).toBeLessThan(main.indexOf("<h2>2025"));
+    expect(main).toContain(
+      '<li><time class="meta" datetime="2026-11-19">Nov 19</time> <a href="/blog/third/">Third</a></li>',
+    );
+    expect(main).toContain(
+      '<li><time class="meta" datetime="2025-03-02">Mar 2</time> <a href="/blog/older/">Older</a></li>',
+    );
+    expect(main.indexOf("Third")).toBeLessThan(main.indexOf("Hello"));
+    expect(main).toMatch(/<h2>2026 <span class="count">3<\/span><\/h2>/);
+  });
+
+  it("is linked from every page of the blog list, but not from tag pages", async () => {
+    const built = await build();
+    for (const path of ["blog/index.html", "blog/page/2/index.html"])
+      expect(pageOf(built, path)).toContain('<a href="/blog/archive/">All posts by year</a>');
+    expect(pageOf(built, "tags/testing/index.html")).not.toContain("/blog/archive/");
+  });
+
+  it("marks the blog in the menu as the place the reader is in", async () => {
+    const archive = pageOf(await build(), "blog/archive/index.html");
+    expect(archive).toContain('<a href="/blog/" aria-current="true">Blog</a>');
+  });
+
+  it("shows a draft with its label when drafts are shown", async () => {
+    const draft = {
+      "blog/2026-11-21-soon.md": "---\ntitle: Soon\ndate: 2026-11-21\ndraft: true\n---\nText.\n",
+    };
+    expect(
+      pageOf(await build({}, true, SITE, undefined, draft), "blog/archive/index.html"),
+    ).toContain('<a href="/blog/soon/">Soon</a> <span class="draft">Draft</span></li>');
   });
 });
 

@@ -125,6 +125,7 @@ describe("the index in the site", () => {
       "search.html": "x",
       "post.html": "x",
       "blog.html": "x",
+      "archive.html": "x",
       "home.html": "x",
       "404.html": "x",
     };
