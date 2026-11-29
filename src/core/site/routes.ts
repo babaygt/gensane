@@ -11,6 +11,13 @@ export interface Tag {
   readonly posts: readonly Post[];
 }
 
+/** The posts of one year, for the archive. */
+export interface Year {
+  readonly year: number;
+  /** Newest first. */
+  readonly posts: readonly Post[];
+}
+
 /** One page of a list that is split over several pages. */
 export interface Pagination<Item> {
   readonly items: readonly Item[];
@@ -33,6 +40,8 @@ export type Route =
       readonly next: Post | undefined;
     }
   | { readonly kind: "blog"; readonly url: string; readonly pagination: Pagination<Post> }
+  /** Every post on one page, by year, newest first. */
+  | { readonly kind: "archive"; readonly url: string; readonly years: readonly Year[] }
   | {
       readonly kind: "tag";
       readonly url: string;
@@ -64,6 +73,7 @@ export const TEMPLATES: Readonly<Record<RouteKind, string>> = {
   home: "home.html",
   post: "post.html",
   blog: "blog.html",
+  archive: "archive.html",
   tag: "tag.html",
   tags: "tags.html",
   project: "project.html",
