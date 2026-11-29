@@ -317,6 +317,7 @@ describe("routes", () => {
       ["/404.html", "not-found"],
       ["/about/", "about"],
       ["/blog/", "blog"],
+      ["/blog/archive/", "archive"],
       ["/blog/hello/", "post"],
       ["/now/", "page"],
       ["/projects/", "projects"],
@@ -399,6 +400,12 @@ describe("routes", () => {
       "/tags/",
       "the list of tags",
     ],
+    [
+      "pages/blog/archive.md",
+      { "blog/a.md": post("2026-01-01") },
+      "/blog/archive/",
+      "the archive of posts",
+    ],
   ])("rejects %s when the site makes that page itself", (path, other, url, what) => {
     expect(graphProblems({ [path]: minimal.page, ...other })).toMatchObject([
       {
@@ -407,6 +414,40 @@ describe("routes", () => {
         hint: "give the page another file name, or a `slug:`",
         span: { file: `content/${path}`, start: { line: 1, column: 1 } },
       },
+    ]);
+  });
+
+  it("rejects a post at the address of the archive", () => {
+    expect(graphProblems({ "blog/archive.md": post("2026-01-01") })).toMatchObject([
+      {
+        code: CoreCodes.reservedUrl,
+        message:
+          '/blog/archive/ is the archive of posts, so "content/blog/archive.md" can\'t use it',
+        hint: "give the post another file name, or a `slug:`",
+        span: { file: "content/blog/archive.md", start: { line: 1, column: 1 } },
+      },
+    ]);
+  });
+
+  it("groups every post by year in the archive, newest first, without drafts", () => {
+    const files = {
+      "blog/a.md": post("2024-03-01"),
+      "blog/b.md": post("2026-01-05"),
+      "blog/c.md": post("2024-11-20"),
+      "blog/d.md": post("2026-02-01"),
+      "blog/e.md": post("2025-06-01", "draft: true\n"),
+    };
+    const archive = graphOf(files).routes.find((route) => route.kind === "archive");
+    expect(
+      archive?.kind === "archive" &&
+        archive.years.map(({ year, posts }) => [year, posts.map((entry) => entry.file)]),
+    ).toEqual([
+      [2026, ["blog/d.md", "blog/b.md"]],
+      [2024, ["blog/c.md", "blog/a.md"]],
+    ]);
+    const shown = graphOf(files, { drafts: true }).routes.find((route) => route.kind === "archive");
+    expect(shown?.kind === "archive" && shown.years.map(({ year }) => year)).toEqual([
+      2026, 2025, 2024,
     ]);
   });
 

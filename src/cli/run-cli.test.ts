@@ -76,11 +76,12 @@ describe("gensane build", () => {
       config: WITH_ADDRESS,
     });
     expect(run.code).toBe(ExitCode.success);
-    expect(run.output).toBe("Built 5 pages into dist in 0 ms, with no warnings.");
+    expect(run.output).toBe("Built 6 pages into dist in 0 ms, with no warnings.");
     expect(run.errors).toBe("");
     expect(await run.fileSystem.listFiles("site/dist")).toEqual([
       "404.html",
       "assets/settings.css",
+      "blog/archive/index.html",
       "blog/hello/index.html",
       "blog/index.html",
       "feed.xml",
@@ -137,7 +138,7 @@ describe("gensane build", () => {
       "  │",
       "1 │ {{ page.titel }}",
     ]);
-    expect(run.output).toBe("Built 5 pages into dist in 0 ms, with 1 warning.");
+    expect(run.output).toBe("Built 6 pages into dist in 0 ms, with 1 warning.");
   });
 
   it("accepts links to the assets of the default theme", async () => {
@@ -279,7 +280,7 @@ describe("gensane check", () => {
       config: WITH_ADDRESS,
     });
     expect(run.code).toBe(ExitCode.success);
-    expect(run.output).toBe("Checked 5 pages in 0 ms, with no warnings.");
+    expect(run.output).toBe("Checked 6 pages in 0 ms, with no warnings.");
     expect(await run.fileSystem.listFiles("site/dist")).toEqual([]);
   });
 
@@ -302,7 +303,7 @@ describe("gensane check", () => {
       'warning[GS419]: gensane doesn\'t color code in "zig" (1 block; this is the first)',
       "  ┌─ content/blog/hello.md:5:1",
     ]);
-    expect(check.output).toBe("Checked 5 pages in 0 ms, with 1 warning.");
+    expect(check.output).toBe("Checked 6 pages in 0 ms, with 1 warning.");
     const build = await gensane(["build"], { files, config: WITH_ADDRESS });
     expect(build.errors).toBe("");
     expect(build.output).toContain("with no warnings.");
