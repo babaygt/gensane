@@ -21,6 +21,7 @@ export type TemplateData = Readonly<Record<string, unknown>>;
 export const DEFAULT_TITLES: Readonly<Partial<Record<RouteKind, string>>> = {
   home: "Home",
   blog: "Blog",
+  archive: "Archive",
   tags: "Tags",
   projects: "Projects",
   talks: "Talks",
@@ -137,7 +138,12 @@ export class TemplateVariables {
         return url === undefined ? [] : [{ title: DEFAULT_TITLES[kind] ?? kind, url }];
       });
     this.menuUrls = this.#navigation.map(({ url }) => url);
-    this.#lists = { blog: urlOf("blog"), projects: urlOf("projects"), talks: urlOf("talks") };
+    this.#lists = {
+      blog: urlOf("blog"),
+      archive: urlOf("archive"),
+      projects: urlOf("projects"),
+      talks: urlOf("talks"),
+    };
     this.#collections = {
       posts: collections.posts.map((entry) => this.#page(entry)),
       projects: collections.projects.map((entry) => this.#page(entry)),
@@ -176,6 +182,14 @@ export class TemplateVariables {
       next:
         route.kind === "post" || route.kind === "page" ? this.#optionalPage(route.next) : undefined,
       tag: route.kind === "tag" ? this.#tag(route.tag) : undefined,
+      years:
+        route.kind === "archive"
+          ? route.years.map(({ year, posts }) => ({
+              year,
+              count: posts.length,
+              posts: posts.map((entry) => this.#page(entry)),
+            }))
+          : undefined,
       section:
         route.kind === "page" && route.section !== undefined
           ? this.#section(route.section, route.page)

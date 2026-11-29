@@ -25,7 +25,7 @@ export default { site: { url: "https://example.com" } };
 
 ```console
 $ gensane dev
-Built 6 pages in 15 ms, with no warnings.
+Built 7 pages in 15 ms, with no warnings.
 Serving the site at http://localhost:4000/ (press Ctrl+C to stop).
 ```
 
@@ -38,7 +38,7 @@ A change in `content/`, `theme/`, `public/` or the config builds the site again.
 a build is running causes one more build after it.
 
 ```text
-content/blog/hello.md changed. Rebuilt 5 pages in 6 ms, with no warnings.
+content/blog/hello.md changed. Rebuilt 6 pages in 6 ms, with no warnings.
 ```
 
 Every open page then reloads by itself: each page gets a small script that listens for the next build, which only `gensane dev` adds.

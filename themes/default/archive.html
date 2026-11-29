@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{# Every post on one page, under the year it was written in. #}
+{% block content %}
+<h1>{{ page.title }}</h1>
+{% for group in years %}<h2>{{ group.year }} <span class="count">{{ group.count }}</span></h2>
+<ul class="posts archive">
+{% for post in group.posts %}<li><time class="meta" datetime="{{ post.date }}">{{ post.date | date("MMM d") }}</time> <a href="{{ post.url }}">{{ post.title }}</a>{% if post.draft %} <span class="draft">Draft</span>{% endif %}</li>
+{% endfor %}</ul>
+{% endfor %}{% endblock %}

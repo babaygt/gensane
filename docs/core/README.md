@@ -23,6 +23,7 @@ My first post.
 ```text files
 404.html
 assets/settings.css
+blog/archive/index.html
 blog/hello/index.html
 blog/index.html
 index.html

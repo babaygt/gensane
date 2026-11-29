@@ -22,12 +22,12 @@ not really a picture
 
 ```console
 $ gensane check
-Checked 5 pages in 11 ms, with no warnings.
+Checked 6 pages in 11 ms, with no warnings.
 ```
 
 ```console
 $ gensane build
-Built 5 pages into dist in 12 ms, with no warnings.
+Built 6 pages into dist in 12 ms, with no warnings.
 ```
 
 ```text files dist
@@ -44,6 +44,7 @@ assets/search.js
 assets/settings.css
 assets/style.css
 assets/theme.js
+blog/archive/index.html
 blog/hello/index.html
 blog/index.html
 feed.xml
@@ -87,7 +88,7 @@ warning[GS419]: gensane doesn't color code in "elixir" (1 block; this is the fir
   │
   = hint: color it with your own markdown.highlight in the config, or write "text" after the backticks
 
-Checked 5 pages in 11 ms, with 1 warning.
+Checked 6 pages in 11 ms, with 1 warning.
 ```
 
 Code written as `text`, `txt`, `plain`, `plaintext`, `console` or `mermaid` is meant to stay plain, so it isn't mentioned.
@@ -159,7 +160,7 @@ Built 2 pages into dist in 8 ms, with no warnings.
 
 ```console
 $ gensane build --drafts
-Built 5 pages into dist in 9 ms, with no warnings.
+Built 6 pages into dist in 9 ms, with no warnings.
 ```
 
 ```text files dist
@@ -176,6 +177,7 @@ assets/search.js
 assets/settings.css
 assets/style.css
 assets/theme.js
+blog/archive/index.html
 blog/index.html
 blog/soon/index.html
 index.html

@@ -39,6 +39,7 @@ images/me.png
 404.html
 about/index.html
 assets/settings.css
+blog/archive/index.html
 blog/hello/index.html
 blog/index.html
 feed.xml

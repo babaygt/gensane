@@ -38,6 +38,7 @@ date: 2026-11-17
 ```text files
 404.html
 assets/settings.css
+blog/archive/index.html
 blog/hello-world/index.html
 blog/index.html
 index.html
@@ -63,6 +64,7 @@ slug: my-first-post
 ```text files
 404.html
 assets/settings.css
+blog/archive/index.html
 blog/index.html
 blog/my-first-post/index.html
 index.html

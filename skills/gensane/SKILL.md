@@ -31,7 +31,9 @@ dist/                 the built site (made by the build; never edit it)
 ```
 
 A file's URL comes from its name: `content/blog/2026-11-20-hello-world.md` is `/blog/hello-world/`, and
-`content/pages/docs/guides/search.md` is `/docs/guides/search/`. A `slug:` field changes the last part.
+`content/pages/docs/guides/search.md` is `/docs/guides/search/`. A `slug:` field changes the last part. The site makes `/blog/`,
+`/blog/archive/` (every post by year), `/tags/`, `/projects/`, `/talks/` and `/search/` itself, so a page can't take those, nor a
+post `/blog/archive/` (GS407). `pages/about.md` is the introduction of `/about/`.
 
 ## Commands
 
