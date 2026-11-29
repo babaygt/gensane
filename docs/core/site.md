@@ -10,6 +10,7 @@ Rendering then only has to follow these _routes_.
 | `home`      | `/`                                   | `home.html`     | Always, with `index.md` if it exists             |
 | `post`      | `/blog/<slug>/`                       | `post.html`     | For each post                                    |
 | `blog`      | `/blog/`, `/blog/page/2/`, …          | `blog.html`     | There are posts                                  |
+| `archive`   | `/blog/archive/`                      | `archive.html`  | There are posts                                  |
 | `tag`       | `/tags/<tag>/`, `/tags/<tag>/page/2/` | `tag.html`      | For each tag                                     |
 | `tags`      | `/tags/`                              | `tags.html`     | There are tags                                   |
 | `project`   | `/projects/<slug>/`                   | `project.html`  | For each project                                 |

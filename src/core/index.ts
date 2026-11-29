@@ -14,7 +14,7 @@ export {
 } from "./content/new-entry.ts";
 export { isValidSlug, slugify } from "./content/slugs.ts";
 export type { Collections } from "./site/collections.ts";
-export type { Pagination, Route, RouteKind, Tag } from "./site/routes.ts";
+export type { Pagination, Route, RouteKind, Tag, Year } from "./site/routes.ts";
 export { TEMPLATES } from "./site/routes.ts";
 export {
   type BuiltGraph,
