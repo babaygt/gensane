@@ -149,7 +149,7 @@ warning[GS411]: the feed, the sitemap and link previews are left out, because th
   │
   = hint: add `site: { url: "https://example.com" }` to the config
 
-Built 7 pages into dist in 9 ms, with 1 warning.
+Built 8 pages into dist in 9 ms, with 1 warning.
 ```
 
 ```text files dist
@@ -166,6 +166,7 @@ assets/search.js
 assets/settings.css
 assets/style.css
 assets/theme.js
+blog/archive/index.html
 blog/first/index.html
 blog/index.html
 blog/page/2/index.html
@@ -380,7 +381,7 @@ The first post.
 
 ```console
 $ gensane build
-Built 6 pages into dist in 8 ms, with no warnings.
+Built 7 pages into dist in 8 ms, with no warnings.
 ```
 
 ```text dist/llms.txt
@@ -449,7 +450,7 @@ Who I am.
 
 ```console
 $ gensane check
-Checked 7 pages in 9 ms, with no warnings.
+Checked 8 pages in 9 ms, with no warnings.
 ```
 
 Each item has a `title` and a `url`:

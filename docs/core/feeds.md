@@ -83,6 +83,9 @@ updated: 2026-11-20
     <loc>https://ada.github.io/notes/blog/a/</loc>
     <lastmod>2026-11-20</lastmod>
   </url>
+  <url>
+    <loc>https://ada.github.io/notes/blog/archive/</loc>
+  </url>
 </urlset>
 ```
 

@@ -34,7 +34,7 @@ draft: true
 
 ```console
 $ gensane build --drafts
-Built 5 pages into dist in 14 ms, with no warnings.
+Built 6 pages into dist in 14 ms, with no warnings.
 ```
 
 ```text files dist
@@ -52,6 +52,7 @@ assets/search.js
 assets/settings.css
 assets/style.css
 assets/theme.js
+blog/archive/index.html
 blog/hello-world/index.html
 blog/index.html
 index.html

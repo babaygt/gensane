@@ -16,7 +16,7 @@ import { inFileOrder, problem } from "../problems.ts";
 import { type Collections, collect } from "./collections.ts";
 import { compareStrings } from "./order.ts";
 import { pageUrl, paginate } from "./pagination.ts";
-import type { Route } from "./routes.ts";
+import type { Route, Year } from "./routes.ts";
 import { foldersOf, readingOrder, sectionsOf } from "./sections.ts";
 
 export interface GraphOptions {
@@ -39,16 +39,30 @@ export interface BuiltGraph {
 
 const DEFAULT_PER_PAGE = 10;
 const ABOUT_PAGE = "pages/about.md";
+const ARCHIVE_URL = "/blog/archive/";
 
 /** Pages that the site makes itself when it has something to list. */
 const GENERATED_PAGES: ReadonlyMap<string, string> = new Map([
   ["/blog/", "the list of posts"],
+  [ARCHIVE_URL, "the archive of posts"],
   ["/projects/", "the list of projects"],
   ["/talks/", "the list of talks"],
   ["/tags/", "the list of tags"],
   ["/about/", "the about page"],
   ["/search/", "the search page"],
 ]);
+
+/** Posts are newest first, so the posts of a year follow each other. */
+function yearsOf(posts: readonly EntryOf<"post">[]): Year[] {
+  const years: { year: number; posts: EntryOf<"post">[] }[] = [];
+  for (const post of posts) {
+    const year = post.fields.date.year;
+    const last = years.at(-1);
+    if (last?.year === year) last.posts.push(post);
+    else years.push({ year, posts: [post] });
+  }
+  return years;
+}
 
 function listRoutes(collections: Collections, perPage: number): Route[] {
   const { posts, tags, projects, talks } = collections;
@@ -62,6 +76,7 @@ function listRoutes(collections: Collections, perPage: number): Route[] {
   for (const pagination of paginate(posts, perPage, "/blog/")) {
     routes.push({ kind: "blog", url: pageUrl("/blog/", pagination.current), pagination });
   }
+  if (posts.length > 0) routes.push({ kind: "archive", url: ARCHIVE_URL, years: yearsOf(posts) });
   if (tags.length > 0) routes.push({ kind: "tags", url: "/tags/" });
   for (const tag of tags) {
     for (const pagination of paginate(tag.posts, perPage, tag.url)) {
@@ -103,7 +118,17 @@ export function buildSiteGraph(
   if (hasAbout) routes.push({ kind: "about", url: "/about/", page: aboutPage });
 
   const taken = new Set(routes.map((route) => route.url));
-  const clashes: Diagnostic[] = [];
+  // A post is at /blog/<slug>/, so one could take the address of the archive.
+  const clashes: Diagnostic[] = collections.posts
+    .filter((post) => post.url === ARCHIVE_URL)
+    .map((post) =>
+      problem(
+        CoreCodes.reservedUrl,
+        `${ARCHIVE_URL} is the archive of posts, so "${post.urlSpan.file}" can't use it`,
+        post.urlSpan,
+        "give the post another file name, or a `slug:`",
+      ),
+    );
   const sections = sectionsOf(collections.pages);
   for (const page of collections.pages) {
     if (page === aboutPage) continue;

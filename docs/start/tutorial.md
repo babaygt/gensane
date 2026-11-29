@@ -66,7 +66,7 @@ warning[GS411]: the feed, the sitemap and link previews are left out, because th
   │
   = hint: add `site: { url: "https://example.com" }` to the config
 
-Built 11 pages in 30 ms, with 1 warning.
+Built 12 pages in 30 ms, with 1 warning.
 Serving the site at http://localhost:4000/ (press Ctrl+C to stop).
 ```
 
@@ -99,7 +99,7 @@ export default defineConfig({
 
 ```console
 $ gensane check
-Checked 11 pages in 30 ms, with no warnings.
+Checked 12 pages in 30 ms, with no warnings.
 ```
 
 `check` does everything a build does except write the site, so it is the quickest way to know that all is well. With the address,
@@ -118,7 +118,7 @@ I build compilers and the tests that keep them honest. This is where I write abo
 
 ```console
 $ gensane check
-Checked 11 pages in 30 ms, with no warnings.
+Checked 12 pages in 30 ms, with no warnings.
 ```
 
 ## Write a post
@@ -167,7 +167,7 @@ Then I write the function, and the test says when I am done.
 
 ```console
 $ gensane check
-Checked 13 pages in 30 ms, with no warnings.
+Checked 14 pages in 30 ms, with no warnings.
 ```
 
 Two pages more: the post, and the page of its tag at `/tags/testing/`. The Markdown can have tables, task lists, footnotes and
@@ -199,7 +199,7 @@ tiny-calc reads `2 * (3 + 4)` and prints `14`. It started as a way to learn how 
 
 ```console
 $ gensane check
-Checked 14 pages in 30 ms, with no warnings.
+Checked 15 pages in 30 ms, with no warnings.
 ```
 
 `featured: true` puts it on the home page too. [Content types](../frontmatter/content-types.md) lists the fields of every kind of
@@ -245,7 +245,7 @@ I work on compilers. My latest project is [tiny-calc](/projects/tiny-calc/).
 
 ```console
 $ gensane check
-Checked 14 pages in 30 ms, with no warnings.
+Checked 15 pages in 30 ms, with no warnings.
 ```
 
 [Problems of a build](../core/diagnostics.md) explains each problem gensane can find.
@@ -255,7 +255,7 @@ Checked 14 pages in 30 ms, with no warnings.
 <!-- continues -->
 ```console
 $ gensane build
-Built 14 pages into dist in 30 ms, with no warnings.
+Built 15 pages into dist in 30 ms, with no warnings.
 ```
 
 `dist/` is the whole site: a folder per page, with its `index.html`, and the feed, the sitemap and the search index. Any host that

@@ -11,7 +11,7 @@ when there is nothing, so `{% if previous %}` works on every page.
 | `collections` | Every page   | `posts`, `projects`, `talks`, `experience`, `education`, `pages` and `tags`        |
 | `theme`       | Every page   | The [theme settings](../cli/config.md#theme), with every default filled in           |
 | `navigation`  | Every page   | The menu: [`nav`](../cli/config.md#nav) from the config, or else the blog, projects, talks and about pages the site has. Each item has `title`, `url`, and `current`: `"page"` on its own page, `"true"` on the pages below it, else `false` |
-| `lists`       | Every page   | The addresses of the lists the site has, whatever the menu is: `blog`, `projects` and `talks`           |
+| `lists`       | Every page   | The addresses of the lists the site has, whatever the menu is: `blog`, `archive`, `projects` and `talks` |
 | `feed`        | Every page   | The address of the feed, `/feed.xml`, when the site has one                        |
 | `search`      | Every page   | The address of the search page, `/search/`, when the site has one                  |
 | `favicon`     | Every page   | The address of the site's icon: its own `favicon.svg`, `favicon.png` or `favicon.ico` in `public/`, or else one made from the first letter of `site.title` |
@@ -26,6 +26,7 @@ when there is nothing, so `{% if previous %}` works on every page.
 | `section`     | Pages in a section | The section's tree: `title`, `url`, and `items`, each a page (`title`, `url`, `description`, `current`) or a folder (also `open` and `items`) |
 | `breadcrumbs` | Pages in a section | The folders above the page, each with `title` and `url` (none when the folder has no `index.md`) |
 | `folder`      | A folder's `index.md` | The folder, as in `section`, so the page can list what is in it                   |
+| `years`       | The archive  | Every post by year, newest first: each with `year`, `count` and `posts`             |
 | `tag`         | Tag pages    | `name`, `slug`, `url`, `count` and `posts`                                          |
 
 ## The page
@@ -77,6 +78,7 @@ page uses the name of its tag.
 | ----------- | -------------- |
 | `home`      | Home           |
 | `blog`      | Blog           |
+| `archive`   | Archive        |
 | `tags`      | Tags           |
 | `projects`  | Projects       |
 | `talks`     | Talks          |

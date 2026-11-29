@@ -161,7 +161,7 @@ The picture has to be there, in `public/images/`:
 
 ```console
 $ gensane check
-Checked 5 pages in 9 ms, with no warnings.
+Checked 6 pages in 9 ms, with no warnings.
 ```
 
 Without a `cover`, a card shows only its text.

@@ -13,7 +13,7 @@ shown by `gensane check` only. All the others are errors. Problems from the othe
 | GS404 | Content          | A file name has nothing to use in a URL                       |
 | GS405 | Content          | Two files have the same URL                                   |
 | GS406 | Content          | The date in a file name isn't the post's date (warning)       |
-| GS407 | Site             | A page takes a URL the site needs                             |
+| GS407 | Site             | A page or a post takes a URL the site needs                   |
 | GS408 | Site             | A tag has nothing to use in a URL                             |
 | GS409 | Site             | Two spellings of a tag are listed together (warning)          |
 | GS410 | Rendering        | The theme has no template for a page                          |
@@ -145,7 +145,8 @@ hint: rename the file, or change the date
 
 ### GS407
 
-A page has a URL that the site needs for one of its own pages.
+A page has a URL that the site needs for one of its own pages. A post can too: `blog/archive.md` would be at `/blog/archive/`, the
+archive of posts.
 
 <!-- reports GS407 -->
 

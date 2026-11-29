@@ -19,7 +19,8 @@ changed with the [`theme` settings](config.md#theme), and any part of it can be 
   tags again with the older and the newer post. Code blocks get their language as a label and a copy button.
 - **Pages:** a table of contents, as on posts. A page in a [section](../core/site.md#sections) shows its folder above the title,
   as a link back, and the previous and next page at the end; a folder's own page lists what is in it.
-- **Lists:** posts as a list or as cards with their cover image; projects as cards with their status and links; talks with their
+- **Lists:** posts as a list or as cards with their cover image, and a link under the list to the archive, every post by year;
+  projects as cards with their status and links; talks with their
   date beside them and buttons for slides and video; experience as a timeline.
 - **Drafts:** a "Draft" label, which only [`gensane dev`](dev.md) shows.
 - **Search:** a search page that finds as you type, which the button in the header leads to (in the `wide` width the header also
@@ -59,7 +60,7 @@ export default { site: { title: "Ada's notes", url: "https://example.com" } };
 
 ```console
 $ gensane build
-Built 5 pages into dist in 12 ms, with no warnings.
+Built 6 pages into dist in 12 ms, with no warnings.
 ```
 
 The blog page now uses the base layout of the default theme with its own list. Its colors and spacing still come from
@@ -93,6 +94,7 @@ Arguments:
 | `home.html`                     | The home page: the author's name, picture and profiles, then the parts of `theme.home.sections` in order |
 | `post.html`                     | A post, ending with its tags and the older and newer posts                 |
 | `blog.html`                     | The list of posts                                                          |
+| `archive.html`                  | Every post on one page, by year, linked from the list of posts             |
 | `tag.html`                      | The posts of one tag                                                       |
 | `tags.html`                     | Every tag                                                                  |
 | `project.html`                  | A project                                                                  |
