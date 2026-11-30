@@ -451,6 +451,49 @@ describe("routes", () => {
     ]);
   });
 
+  it("makes no CV unless it is asked for", () => {
+    const routes = graphOf({ "experience/a.md": minimal.experience }).routes;
+    expect(routes.map((route) => route.url)).not.toContain("/cv/");
+  });
+
+  it.each([
+    ["experience", { "experience/a.md": minimal.experience }],
+    ["education", { "education/a.md": minimal.education }],
+    ["pages/cv.md", { "pages/cv.md": minimal.page }],
+  ])("makes a CV when it is asked for, from %s alone", (_, files) => {
+    const routes = graphOf(files, { cv: true }).routes;
+    expect(routes.filter((route) => route.url === "/cv/").map((route) => route.kind)).toEqual([
+      "cv",
+    ]);
+  });
+
+  it("makes no CV from nothing, even when it is asked for", () => {
+    const routes = graphOf({ "blog/a.md": post("2026-01-01") }, { cv: true }).routes;
+    expect(routes.map((route) => route.url)).not.toContain("/cv/");
+  });
+
+  it("uses pages/cv.md as the introduction of the CV, and as a page of its own without one", () => {
+    const files = { "pages/cv.md": minimal.page, "experience/a.md": minimal.experience };
+    const cv = graphOf(files, { cv: true }).routes.filter((route) => route.url === "/cv/");
+    expect(cv.map((route) => route.kind === "cv" && route.page?.file)).toEqual(["pages/cv.md"]);
+    const page = graphOf(files).routes.filter((route) => route.url === "/cv/");
+    expect(page.map((route) => route.kind)).toEqual(["page"]);
+  });
+
+  it("rejects another page at /cv/ when the site makes a CV", () => {
+    const files = {
+      "pages/resume.md": "---\ntitle: Resume\nslug: cv\n---\n",
+      "experience/a.md": minimal.experience,
+    };
+    expect(graphProblems(files, { cv: true })).toMatchObject([
+      {
+        code: CoreCodes.reservedUrl,
+        message: '/cv/ is the CV, so "content/pages/resume.md" can\'t use it',
+      },
+    ]);
+    expect(graphProblems(files)).toEqual([]);
+  });
+
   it("lets a page use a URL that the site doesn't need", () => {
     const routes = graphOf({ "pages/blog.md": minimal.page }).routes;
     expect(routes.find((route) => route.url === "/blog/")?.kind).toBe("page");

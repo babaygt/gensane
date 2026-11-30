@@ -506,6 +506,7 @@ describe("the theme", () => {
       blog: { layout: "grid", cover: false },
       home: { sections: ["recent-posts", "intro"] },
       toc: false,
+      cv: true,
     };
     expect(problemsOf({ theme })).toEqual([]);
   });
@@ -537,6 +538,7 @@ describe("the theme", () => {
       'write "list" or "grid"',
     ],
     [{ toc: "yes" }, '"theme.toc" must be true or false, but "yes" is text', "write true or false"],
+    [{ cv: 1 }, '"theme.cv" must be true or false, but 1 is a number', "write true or false"],
     [
       { blog: { cover: "yes" } },
       '"theme.blog.cover" must be true or false, but "yes" is text',
@@ -581,7 +583,7 @@ describe("the theme", () => {
     [
       { colours: "blue" },
       '"theme.colours" is not a setting',
-      "the settings of theme are palette, accent, colorScheme, font, width, blog, home and toc",
+      "the settings of theme are palette, accent, colorScheme, font, width, blog, home, toc and cv",
     ],
     [
       { blog: { columns: 2 } },

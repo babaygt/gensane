@@ -1205,3 +1205,30 @@ describe("the archive", () => {
     expect(fileOf(without, "blog/archive/index.html")).toBeUndefined();
   });
 });
+
+describe("the CV", () => {
+  const templates = {
+    ...plainTheme,
+    "cv.html": "{{ page.title }}|{{ page.html }}",
+    "home.html": "{{ lists.cv }}",
+  };
+  const content = { "experience/a.md": minimal.experience };
+
+  it("is made only when theme.cv is on, and lists.cv leads to it", () => {
+    const on = built({ content, templates, config: { theme: { cv: true } } });
+    expect(fileOf(on, "cv/index.html")).toBe("CV|");
+    expect(fileOf(on, "index.html")).toBe("/cv/");
+    const off = built({ content, templates });
+    expect(fileOf(off, "cv/index.html")).toBeUndefined();
+    expect(fileOf(off, "index.html")).toBe("");
+  });
+
+  it("is introduced by pages/cv.md, which gives it its title", () => {
+    const withIntro = {
+      ...content,
+      "pages/cv.md": "---\ntitle: Ada Lovelace\n---\nI write compilers.\n",
+    };
+    const site = built({ content: withIntro, templates, config: { theme: { cv: true } } });
+    expect(fileOf(site, "cv/index.html")).toBe("Ada Lovelace|<p>I write compilers.</p>\n");
+  });
+});
