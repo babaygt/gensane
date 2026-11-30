@@ -24,6 +24,8 @@ export interface GraphOptions {
   readonly perPage?: number;
   /** Keep drafts, to preview them. Defaults to `false`. */
   readonly drafts?: boolean;
+  /** Make a CV at `/cv/`. Defaults to `false`. */
+  readonly cv?: boolean;
 }
 
 export interface SiteGraph {
