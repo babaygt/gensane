@@ -33,7 +33,7 @@ const LONG = "A long description with many words in it, ".repeat(8).trim();
 
 const files: Record<string, string> = {
   "gensane.config.mjs":
-    'export default { site: { title: "Ada Lovelace\'s notes", url: "https://example.com" }, theme: { blog: { layout: "grid" } } };\n',
+    'export default { site: { title: "Ada Lovelace\'s notes", url: "https://example.com" }, theme: { blog: { layout: "grid" }, cv: true } };\n',
   "content/blog/2026-11-17-compilers.md": post(
     "Compilers",
     "2026-11-17",
@@ -58,6 +58,10 @@ const files: Record<string, string> = {
   "content/pages/notes/reading.md": "---\ntitle: Reading list\n---\nBooks.\n",
   "public/cover.svg":
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9"/></svg>\n',
+  "content/experience/compilers.md":
+    "---\ncompany: Compilers Inc\nrole: Lead\nstart: 2025-02\n---\nLed the type checker.\n\n### What changed\n\n- Errors\n- Tests\n",
+  "content/education/school.md":
+    "---\nschool: A school\ndegree: BSc\nfield: Computer science\nstart: 2020-10\nend: 2023-09\n---\nA thesis on parsers.\n",
   "content/talks/meetup.md": "---\ntitle: A meetup talk\nevent: Meetup\ndate: 2026-10-01\n---\n",
 };
 
@@ -438,6 +442,67 @@ describe("in a real browser", { timeout: 30_000 }, () => {
     }
     expect(pages).toHaveLength(9);
     await context.close();
+  });
+
+  it("prints the CV alone, in black on white, even when the reader chose dark", async () => {
+    const page = await open("/cv/");
+    await page.evaluate(`localStorage.setItem("gensane-color-scheme", "dark")`);
+    await page.reload();
+    await page.emulateMedia({ media: "print" });
+    for (const hidden of [".site-header", ".site-footer", ".print-button"])
+      expect(await page.locator(hidden).isVisible()).toBe(false);
+    expect(await page.locator("h1").isVisible()).toBe(true);
+    expect(await page.evaluate("getComputedStyle(document.querySelector('main')).color")).toBe(
+      "rgb(0, 0, 0)",
+    );
+    await page.context().close();
+  });
+
+  it("styles a list and a heading in a job's text as in any text, not as the timeline's own", async () => {
+    const page = await open("/cv/");
+    const style = (selector: string, property: string) =>
+      page.evaluate(`getComputedStyle(document.querySelector("${selector}")).${property}`);
+    expect(await style(".timeline .content li", "borderBottomWidth")).toBe("0px");
+    expect(await style(".timeline .content li", "paddingTop")).toBe("0px");
+    expect(await style(".timeline > li > h3", "fontSize")).toBe("19px");
+    expect(await style(".timeline .content h3", "fontSize")).toBe("18px");
+    await page.emulateMedia({ media: "print" });
+    expect(await style(".timeline .content li", "breakInside")).toBe("auto");
+    await page.context().close();
+  });
+
+  it("prints the CV in small sizes, the same for every part, with no room for the browser's own headers", async () => {
+    const page = await open("/cv/");
+    await page.emulateMedia({ media: "print" });
+    const sizes = (selector: string) =>
+      page.evaluate(
+        `[...new Set([...document.querySelectorAll("${selector}")].map((element) => getComputedStyle(element).fontSize))]`,
+      );
+    // 10.5pt for each job and degree, 11pt for the parts, 10pt for the text: points are 4/3 of a pixel.
+    expect(await sizes(".timeline > li > h3")).toEqual(["14px"]);
+    expect(await sizes(".cv h2")).toEqual(["14.6667px"]);
+    expect(await sizes(".cv .content p")).toEqual(["13.3333px"]);
+    expect(await sizes(".timeline > li")).toEqual(["13.3333px"]);
+    expect(
+      await page.evaluate(
+        "getComputedStyle(document.querySelector('.timeline > li')).borderBottomWidth",
+      ),
+    ).toBe("0px");
+    // With no margin on the page, Chrome has nowhere to put the title, the address and the date.
+    expect(
+      await page.evaluate(
+        `[...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).flatMap((rule) => rule instanceof CSSMediaRule ? [...rule.cssRules] : [rule]).filter((rule) => rule instanceof CSSPageRule).map((rule) => rule.style.margin).at(-1)`,
+      ),
+    ).toBe("0px");
+    await page.context().close();
+  });
+
+  it("opens the browser's print dialog from the CV's button", async () => {
+    const page = await open("/cv/");
+    await page.evaluate("window.print = () => { window.printed = true; }");
+    await page.getByRole("button", { name: "Print or save as PDF" }).click();
+    expect(await page.evaluate("window.printed")).toBe(true);
+    await page.context().close();
   });
 
   it("had no JavaScript errors on any page", () => {

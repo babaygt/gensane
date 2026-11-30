@@ -243,6 +243,8 @@ describe("the default theme", () => {
       ["search.js", 4],
       ["consent.css", 2],
       ["consent.js", 5],
+      ["print.css", 2],
+      ["cv.css", 2],
     ] as const) {
       const source = await readFile(join(assets, file));
       expect(gzipSync(source).length).toBeLessThan(3 * 1024);
@@ -670,6 +672,78 @@ describe("analytics and the site's own head", () => {
   });
 });
 
+describe("the CV", () => {
+  const PERSON = {
+    ...SITE,
+    author: { name: "Ada Lovelace" },
+    email: "ada@example.com",
+    github: "ada",
+    linkedin: "ada-lovelace",
+  };
+  const job = {
+    "experience/compilers.md":
+      "---\ncompany: Compilers Inc\nrole: Lead\nstart: 2025-02\nstack: [Rust]\n---\nLed the **type checker**.\n",
+  };
+  const cvOf = async () =>
+    pageOf(await build({ cv: true }, false, PERSON, undefined, job), "cv/index.html");
+
+  it("is valid HTML and accessible", async () => {
+    const cv = await cvOf();
+    expect(await htmlProblems(cv)).toEqual([]);
+    expect(accessibilityProblems(cv)).toEqual([]);
+  });
+
+  it("is headed by the author's name, with the ways to reach them written out, so they print", async () => {
+    const cv = await cvOf();
+    expect(cv).toContain("<h1>Ada Lovelace</h1>");
+    for (const contact of [
+      '<a href="mailto:ada@example.com">ada@example.com</a>',
+      '<a href="https://example.com">https://example.com</a>',
+      '<a href="https://github.com/ada">github.com/ada</a>',
+      '<a href="https://www.linkedin.com/in/ada-lovelace">linkedin.com/in/ada-lovelace</a>',
+    ])
+      expect(cv).toContain(contact);
+  });
+
+  it("shows each job with its text, which the about page leaves out, and education", async () => {
+    const cv = await cvOf();
+    expect(cv).toContain("<h3>Lead, Compilers Inc</h3>");
+    expect(cv).toContain("<p>Led the <strong>type checker</strong>.</p>");
+    expect(cv).toContain("<h3>BSc in Computer science, A school</h3>");
+    expect(cv.indexOf("<h2>Experience</h2>")).toBeLessThan(cv.indexOf("<h2>Education</h2>"));
+    const about = pageOf(
+      await build({ cv: true }, false, PERSON, undefined, job),
+      "about/index.html",
+    );
+    expect(about).not.toContain("type checker");
+  });
+
+  it("has a button to print it, which the theme's script shows", async () => {
+    expect(await cvOf()).toContain(
+      '<button class="print-button" type="button" hidden>Print or save as PDF</button>',
+    );
+  });
+
+  it("is linked from the about page, only when it is on", async () => {
+    const link = '<a href="/cv/">View as a CV</a>';
+    expect(pageOf(await build({ cv: true }), "about/index.html")).toContain(link);
+    expect(pageOf(await build(), "about/index.html")).not.toContain("/cv/");
+  });
+
+  it("loads its own stylesheet, which no other page needs", async () => {
+    const link = '<link rel="stylesheet" href="/assets/cv.css">';
+    expect(await cvOf()).toContain(link);
+    expect(pageOf(await build({ cv: true }), "about/index.html")).not.toContain(link);
+  });
+
+  it("gives every page a stylesheet for printing", async () => {
+    for (const { content } of pagesOf(await build()))
+      expect(headOf(content)).toContain(
+        '<link rel="stylesheet" href="/assets/print.css" media="print">',
+      );
+  });
+});
+
 describe("the archive", () => {
   const older = {
     "blog/2025-03-02-older.md": "---\ntitle: Older\ndate: 2025-03-02\n---\nText.\n",
@@ -1015,7 +1089,9 @@ describe("an ejected theme", () => {
         "assets/callout-warning.svg",
         "assets/consent.css",
         "assets/consent.js",
+        "assets/cv.css",
         "assets/icons.svg",
+        "assets/print.css",
         "assets/search.js",
         "assets/style.css",
         "assets/theme.js",
