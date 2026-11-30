@@ -718,6 +718,41 @@ describe("the CV", () => {
     expect(about).not.toContain("type checker");
   });
 
+  it("is headed by an author written as a name, and by its title without an author", async () => {
+    const named = await build({ cv: true }, false, { ...SITE, author: "Ada Lovelace" });
+    expect(pageOf(named, "cv/index.html")).toContain("<h1>Ada Lovelace</h1>");
+    expect(pageOf(await build({ cv: true }), "cv/index.html")).toContain("<h1>CV</h1>");
+  });
+
+  it("writes out every profile the site has", async () => {
+    const profiles = {
+      ...SITE,
+      gitlab: "ada",
+      codeberg: "ada",
+      mastodon: "https://mastodon.social/@ada",
+      bluesky: "ada.example.com",
+    };
+    const cv = pageOf(await build({ cv: true }, false, profiles), "cv/index.html");
+    for (const contact of [
+      '<a href="https://gitlab.com/ada">gitlab.com/ada</a>',
+      '<a href="https://codeberg.org/ada">codeberg.org/ada</a>',
+      '<a href="https://mastodon.social/@ada" rel="me">https://mastodon.social/@ada</a>',
+      '<a href="https://bsky.app/profile/ada.example.com">bsky.app/profile/ada.example.com</a>',
+    ])
+      expect(cv).toContain(contact);
+  });
+
+  it("starts with pages/cv.md, and shows the text of a degree too", async () => {
+    const more = {
+      "pages/cv.md": "---\ntitle: CV\n---\nI write **compilers**.\n",
+      "education/masters.md":
+        "---\nschool: Another school\ndegree: MSc\nstart: 2023-10\n---\nA thesis on parsers.\n",
+    };
+    const cv = pageOf(await build({ cv: true }, false, SITE, undefined, more), "cv/index.html");
+    expect(cv).toContain("<p>I write <strong>compilers</strong>.</p>");
+    expect(cv).toContain("<p>A thesis on parsers.</p>");
+  });
+
   it("has a button to print it, which the theme's script shows", async () => {
     expect(await cvOf()).toContain(
       '<button class="print-button" type="button" hidden>Print or save as PDF</button>',
@@ -727,7 +762,7 @@ describe("the CV", () => {
   it("is linked from the about page, only when it is on", async () => {
     const link = '<a href="/cv/">View as a CV</a>';
     expect(pageOf(await build({ cv: true }), "about/index.html")).toContain(link);
-    expect(pageOf(await build(), "about/index.html")).not.toContain("/cv/");
+    expect(pageOf(await build(), "about/index.html")).not.toContain("View as a CV");
   });
 
   it("loads its own stylesheet, which no other page needs", async () => {
