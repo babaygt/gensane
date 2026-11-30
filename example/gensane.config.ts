@@ -15,5 +15,6 @@ export default defineConfig({
   perPage: 4,
   theme: {
     home: { sections: ["intro", "featured-projects", "recent-posts", "talks"] },
+    cv: true,
   },
 });

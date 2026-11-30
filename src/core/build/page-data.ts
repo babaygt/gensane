@@ -27,6 +27,7 @@ export const DEFAULT_TITLES: Readonly<Partial<Record<RouteKind, string>>> = {
   talks: "Talks",
   search: "Search",
   about: "About",
+  cv: "CV",
   "not-found": "Page not found",
 };
 
@@ -143,6 +144,7 @@ export class TemplateVariables {
       archive: urlOf("archive"),
       projects: urlOf("projects"),
       talks: urlOf("talks"),
+      cv: urlOf("cv"),
     };
     this.#collections = {
       posts: collections.posts.map((entry) => this.#page(entry)),

@@ -41,6 +41,7 @@ export interface BuiltGraph {
 
 const DEFAULT_PER_PAGE = 10;
 const ABOUT_PAGE = "pages/about.md";
+const CV_PAGE = "pages/cv.md";
 const ARCHIVE_URL = "/blog/archive/";
 
 /** Pages that the site makes itself when it has something to list. */
@@ -51,6 +52,7 @@ const GENERATED_PAGES: ReadonlyMap<string, string> = new Map([
   ["/talks/", "the list of talks"],
   ["/tags/", "the list of tags"],
   ["/about/", "the about page"],
+  ["/cv/", "the CV"],
   ["/search/", "the search page"],
 ]);
 
@@ -118,6 +120,13 @@ export function buildSiteGraph(
     ...listRoutes(collections, perPage),
   ];
   if (hasAbout) routes.push({ kind: "about", url: "/about/", page: aboutPage });
+  // Like the about page, the CV is made from experience and education, with a page of its own as its introduction.
+  const cvPage =
+    options.cv === true ? collections.pages.find((page) => page.file === CV_PAGE) : undefined;
+  const hasCv =
+    options.cv === true &&
+    (cvPage !== undefined || collections.experience.length > 0 || collections.education.length > 0);
+  if (hasCv) routes.push({ kind: "cv", url: "/cv/", page: cvPage });
 
   const taken = new Set(routes.map((route) => route.url));
   // A post is at /blog/<slug>/, so one could take the address of the archive.
@@ -133,7 +142,7 @@ export function buildSiteGraph(
     );
   const sections = sectionsOf(collections.pages);
   for (const page of collections.pages) {
-    if (page === aboutPage) continue;
+    if (page === aboutPage || page === cvPage) continue;
     const url = page.url ?? "";
     if (!taken.has(url)) {
       const section = sections.get(foldersOf(page)[0] ?? "");

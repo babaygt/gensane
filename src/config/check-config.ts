@@ -295,6 +295,10 @@ class ConfigCheck {
         if (typeof setting !== "boolean")
           this.wrongValue("theme.toc", "true or false", setting, "write true or false");
       },
+      cv: (setting) => {
+        if (typeof setting !== "boolean")
+          this.wrongValue("theme.cv", "true or false", setting, "write true or false");
+      },
     });
     this.readableAccent(theme);
   }

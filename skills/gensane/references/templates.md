@@ -15,7 +15,7 @@ when there is nothing, so `{% if previous %}` works on every page.
 | `collections` | Every page   | `posts`, `projects`, `talks`, `experience`, `education`, `pages` and `tags`        |
 | `theme`       | Every page   | The [theme settings](https://gensane.dev/docs/reference/commands/config/#theme), with every default filled in           |
 | `navigation`  | Every page   | The menu: [`nav`](https://gensane.dev/docs/reference/commands/config/#nav) from the config, or else the blog, projects, talks and about pages the site has. Each item has `title`, `url`, and `current`: `"page"` on its own page, `"true"` on the pages below it, else `false` |
-| `lists`       | Every page   | The addresses of the lists the site has, whatever the menu is: `blog`, `archive`, `projects` and `talks` |
+| `lists`       | Every page   | The addresses of the lists the site has, whatever the menu is: `blog`, `archive`, `projects`, `talks` and `cv` |
 | `feed`        | Every page   | The address of the feed, `/feed.xml`, when the site has one                        |
 | `search`      | Every page   | The address of the search page, `/search/`, when the site has one                  |
 | `favicon`     | Every page   | The address of the site's icon: its own `favicon.svg`, `favicon.png` or `favicon.ico` in `public/`, or else one made from the first letter of `site.title` |
@@ -66,6 +66,7 @@ page uses the name of its tag.
 | `talks`     | Talks          |
 | `search`    | Search         |
 | `about`     | About          |
+| `cv`        | CV             |
 | `not-found` | Page not found |
 
 The home page uses `index.md` when it exists, and the about page uses `pages/about.md`.

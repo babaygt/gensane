@@ -46,8 +46,10 @@ assets/callout-tip.svg
 assets/callout-warning.svg
 assets/consent.css
 assets/consent.js
+assets/cv.css
 assets/favicon.svg
 assets/icons.svg
+assets/print.css
 assets/search.js
 assets/settings.css
 assets/style.css

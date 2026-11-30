@@ -161,7 +161,9 @@ assets/callout-tip.svg
 assets/callout-warning.svg
 assets/consent.css
 assets/consent.js
+assets/cv.css
 assets/icons.svg
+assets/print.css
 assets/search.js
 assets/settings.css
 assets/style.css
@@ -294,6 +296,7 @@ The settings of the default theme. Every one has a default, and changes somethin
 | `blog.cover`    | `true` shows a post's cover at the top of its page too; `false` only on its card | `true` |
 | `home.sections` | `intro`, `recent-posts`, `featured-projects`, `talks`, in the order you list them | all four |
 | `toc`           | `true` for a table of contents on posts and pages with at least 3 headings, or `false` | `true` |
+| `cv`            | `true` for a CV at `/cv/`, made from experience and education, with `pages/cv.md` as its introduction | `false` |
 
 Every palette has a light and a dark side, and all its text colors are readable on its backgrounds. An `accent` of your own that isn't
 gets a [warning](problems.md#gs507). Colors, the font and the width are written into `assets/settings.css` as CSS custom properties,
