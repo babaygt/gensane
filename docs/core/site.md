@@ -18,6 +18,7 @@ Rendering then only has to follow these _routes_.
 | `talks`     | `/talks/`                             | `talks.html`    | There are talks                                  |
 | `search`    | `/search/`                            | `search.html`   | There are posts, projects, talks or pages        |
 | `about`     | `/about/`                             | `about.html`    | There is experience, education or `pages/about.md` |
+| `cv`        | `/cv/`                                | `cv.html`       | `theme.cv` is on, and there is experience, education or `pages/cv.md` |
 | `page`      | `/<slug>/`                            | `page.html`     | For each page                                    |
 | `not-found` | `/404.html`                           | `404.html`      | Always                                           |
 

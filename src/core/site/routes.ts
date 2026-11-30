@@ -54,6 +54,8 @@ export type Route =
   | { readonly kind: "talks"; readonly url: string }
   | { readonly kind: "search"; readonly url: string }
   | { readonly kind: "about"; readonly url: string; readonly page: EntryOf<"page"> | undefined }
+  /** Experience and education laid out to print, with `pages/cv.md` as its introduction. */
+  | { readonly kind: "cv"; readonly url: string; readonly page: EntryOf<"page"> | undefined }
   | {
       readonly kind: "page";
       readonly url: string;
@@ -81,6 +83,7 @@ export const TEMPLATES: Readonly<Record<RouteKind, string>> = {
   talks: "talks.html",
   search: "search.html",
   about: "about.html",
+  cv: "cv.html",
   page: "page.html",
   "not-found": "404.html",
 };

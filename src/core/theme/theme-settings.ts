@@ -33,6 +33,8 @@ export interface ThemeSettings {
   readonly home?: { readonly sections?: readonly Choice<"homeSections">[] };
   /** A table of contents on posts with at least 3 headings. Defaults to `true`. */
   readonly toc?: boolean;
+  /** A CV at `/cv/`, made from experience and education. Defaults to `false`. */
+  readonly cv?: boolean;
 }
 
 /** Every setting, with its default filled in, as templates see it as `theme`. */
