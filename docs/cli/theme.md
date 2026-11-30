@@ -22,6 +22,11 @@ changed with the [`theme` settings](config.md#theme), and any part of it can be 
 - **Lists:** posts as a list or as cards with their cover image, and a link under the list to the archive, every post by year;
   projects as cards with their status and links; talks with their
   date beside them and buttons for slides and video; experience as a timeline.
+- **The CV,** with [`theme.cv`](config.md#theme): the author's name, the ways to reach them written out, then experience with
+  the text of each job, and education. The about page links to it, and a button prints it or saves it as a PDF: on paper it is
+  set in points, the same size for every job and degree, and with no margin on the page, so the browser has no room for its
+  own title, address and date.
+- **Printing:** every page prints only its content, in black on white, even when the reader chose dark.
 - **Drafts:** a "Draft" label, which only [`gensane dev`](dev.md) shows.
 - **Search:** a search page that finds as you type, which the button in the header leads to (in the `wide` width the header also
   has the box itself), in the
@@ -29,7 +34,7 @@ changed with the [`theme` settings](config.md#theme), and any part of it can be 
   newest comes first among equally good results.
 
 It has no web fonts and no frameworks: the CSS and each of its two scripts are less than 3 KB as readers download them. Every
-page works without JavaScript except the switch, the copy buttons and search. Every page of a test site with every type of content is checked by an HTML validator, and for one main
+page works without JavaScript except the switch, the copy buttons, the CV's print button and search. Every page of a test site with every type of content is checked by an HTML validator, and for one main
 heading, headings in order, landmarks, text for every link and image, and a skip link. In a real browser, the tests also type into search, click the switch and the copy button, check that the header stays on one line
 on a computer and that cards keep their own height, and change a file to see the page reload.
 
@@ -101,6 +106,7 @@ Arguments:
 | `projects.html`                 | The projects, as cards                                                     |
 | `talks.html`                    | The talks, each with its date beside it                                    |
 | `about.html`                    | The about page, with experience and education                              |
+| `cv.html`                       | The CV, with [`theme.cv`](config.md#theme): the ways to reach the author, then experience and education with their text |
 | `page.html`                     | Any other page                                                             |
 | `404.html`                      | The page for an address that doesn't exist                                 |
 | `search.html`                   | The search page, which finds as you type                                   |
@@ -119,6 +125,8 @@ Arguments:
 | `assets/search.js`              | Search: finds the words typed in `search-index.json`                        |
 | `assets/consent.js`             | Shows the bar of `partials/consent.html`, keeps the answer, and loads Google after **Allow** |
 | `assets/consent.css`            | The styles of the bar, only on sites that ask                              |
+| `assets/cv.css`                 | The styles of the CV, on the screen and on paper, only on its page         |
+| `assets/print.css`              | Every page on paper: only its content, in black on white                   |
 | `assets/callout-note.svg`       | The icon of a note callout, used as a mask so it takes the callout's color |
 | `assets/callout-tip.svg`        | The icon of a tip callout                                                  |
 | `assets/callout-important.svg`  | The icon of an important callout                                           |

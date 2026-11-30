@@ -1,0 +1,55 @@
+/*
+ * Every page on paper, or saved as a PDF: only what the page says, in black on white, without the parts that only work on a
+ * screen. Linked with media="print", so a screen never loads it.
+ */
+
+:root {
+  --background: #fff !important;
+  --surface: #fff !important;
+  --text: #000 !important;
+  --muted: #444 !important;
+  --border: #bbb !important;
+  --accent: #000 !important;
+  color-scheme: light;
+}
+
+.skip,
+.site-header,
+.site-footer,
+.consent,
+.toc,
+.neighbours,
+.pagination,
+.archive-link,
+.code-copy,
+.print-button {
+  display: none !important;
+}
+
+body {
+  font-size: 11pt;
+}
+
+main {
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+h2,
+h3 {
+  break-after: avoid;
+}
+
+.timeline > li,
+pre,
+figure,
+img {
+  break-inside: avoid;
+}
+
+@page {
+  margin: 1.6cm;
+}

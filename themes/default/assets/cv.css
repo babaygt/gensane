@@ -1,0 +1,114 @@
+/* The CV, on the screen and on paper: the ways to reach its author in one line, and the button to print it. */
+
+.cv-header {
+  margin-bottom: 2rem;
+}
+
+.cv-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.print-button {
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  cursor: pointer;
+}
+
+.print-button:hover {
+  border-color: var(--accent);
+}
+
+.cv .timeline .content {
+  margin-top: 0.5rem;
+}
+
+.cv .timeline .content > :first-child {
+  margin-top: 0;
+}
+
+/*
+ * On paper, sizes in points, the same for every job and degree, and the parts named by small headings with a line. The page
+ * has no margin, so the browser has no room for its own title, address and date; the CV keeps its space inside every page.
+ */
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  .cv {
+    padding: 1.5cm 1.8cm;
+    box-decoration-break: clone;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .cv-header {
+    margin-bottom: 12pt;
+  }
+
+  .cv h1 {
+    margin: 0 0 4pt;
+    font-size: 20pt;
+  }
+
+  .cv-contact {
+    margin: 0;
+    gap: 0 12pt;
+    font-size: 9pt;
+  }
+
+  .cv h2 {
+    margin: 16pt 0 8pt;
+    padding-bottom: 3pt;
+    border-bottom: 1px solid var(--border);
+    font-size: 11pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .cv .timeline > li {
+    padding: 0 0 10pt;
+    border: 0;
+  }
+
+  .cv .timeline > li > h3 {
+    margin: 0 0 1pt;
+    font-size: 10.5pt;
+  }
+
+  .cv .meta {
+    margin: 0;
+    font-size: 9pt;
+  }
+
+  .cv p,
+  .cv .content h3 {
+    margin: 4pt 0;
+    font-size: 10pt;
+  }
+
+  .cv .content ul,
+  .cv .content ol {
+    margin: 3pt 0;
+    padding-left: 14pt;
+  }
+
+  .cv .content li {
+    margin: 1pt 0;
+  }
+}

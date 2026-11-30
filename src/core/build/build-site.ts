@@ -140,6 +140,7 @@ export function buildSite(input: SiteInput): Result<BuiltSite, readonly Diagnost
   const graph = buildSiteGraph(loaded.value.entries, {
     ...(config.perPage === undefined ? {} : { perPage: config.perPage }),
     ...(config.drafts === undefined ? {} : { drafts: config.drafts }),
+    cv: config.theme?.cv === true,
   });
   if (!graph.ok) return finish([], [...loaded.value.warnings, ...graph.error]);
   const warnings = [...loaded.value.warnings, ...graph.value.warnings];

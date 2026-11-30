@@ -95,4 +95,10 @@ if (typeof document !== "undefined") {
   for (const pre of document.querySelectorAll("main pre")) {
     if (pre instanceof HTMLPreElement) startCodeBlock(pre);
   }
+  // Without this script the CV's button stays hidden, since it would do nothing.
+  const print = document.querySelector(".print-button");
+  if (print instanceof HTMLButtonElement) {
+    print.hidden = false;
+    print.addEventListener("click", () => window.print());
+  }
 }

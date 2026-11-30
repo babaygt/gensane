@@ -491,7 +491,7 @@ pre {
 .post-item h2,
 .card h2,
 .talk-title,
-.timeline h3 {
+.timeline > li > h3 {
   margin: 0 0 0.25rem;
   font-size: 1.1875rem;
 }
@@ -590,7 +590,7 @@ pre {
   aspect-ratio: auto;
 }
 
-.timeline li,
+.timeline > li,
 .talks li {
   padding-block: 1.25rem;
   border-bottom: 1px solid var(--border);

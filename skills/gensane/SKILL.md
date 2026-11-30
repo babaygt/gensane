@@ -146,7 +146,8 @@ export default defineConfig({
   `site.image` is the picture of a shared link for pages without a `cover`.
 - Profiles shown as icons: `github`, `gitlab`, `codeberg`, `mastodon` (the whole address), `bluesky`, `linkedin`, `email`.
 - `theme`: `palette` (`default`, `paper`, `nord`, `solarized`, `gruvbox`, `midnight`), `colorScheme`, `accent`, `font`, `width`,
-  `blog.layout` (`list` or `grid`), `blog.cover`, `home.sections`, `toc`.
+  `blog.layout` (`list` or `grid`), `blog.cover`, `home.sections`, `toc`, `cv` (a CV at `/cv/` from experience and
+  education, with `pages/cv.md` as its introduction).
 - `nav`: the menu, a list of `{ title, url }`; `/uses/` for a page of the site (checked like a link), `https://` for another site.
   Without it, the menu has the blog, projects, talks and about pages the site has.
 - `analytics`: `google` (`G-…`), `plausible` (`pa-…`, from Plausible's snippet) or `cloudflare` (the token), added to every page. With `google`, a bar asks the visitor first and Google loads only after "Allow"; `consent: false` turns it off.

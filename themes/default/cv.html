@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{# A CV from experience and education, to read or to print. The ways to reach its author are written out, since a printed link shows only its text; assets/print.css leaves out the rest of the site. #}
+{% block content %}
+{# Here and not in the head, so a base.html of a site's own needs no block for it; HTML allows a stylesheet in the body. #}
+<link rel="stylesheet" href="/assets/cv.css">
+<article class="cv">
+<header class="cv-header">
+<h1>{% if site.author.name %}{{ site.author.name }}{% elif site.author %}{{ site.author }}{% else %}{{ page.title }}{% endif %}</h1>
+<ul class="cv-contact">
+{% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+{% endif %}{% if site.url %}<li><a href="{{ site.url }}">{{ site.url }}</a></li>
+{% endif %}{% if site.github %}<li><a href="https://github.com/{{ site.github }}">github.com/{{ site.github }}</a></li>
+{% endif %}{% if site.gitlab %}<li><a href="https://gitlab.com/{{ site.gitlab }}">gitlab.com/{{ site.gitlab }}</a></li>
+{% endif %}{% if site.codeberg %}<li><a href="https://codeberg.org/{{ site.codeberg }}">codeberg.org/{{ site.codeberg }}</a></li>
+{% endif %}{% if site.mastodon %}<li><a href="{{ site.mastodon }}" rel="me">{{ site.mastodon }}</a></li>
+{% endif %}{% if site.bluesky %}<li><a href="https://bsky.app/profile/{{ site.bluesky }}">bsky.app/profile/{{ site.bluesky }}</a></li>
+{% endif %}{% if site.linkedin %}<li><a href="https://www.linkedin.com/in/{{ site.linkedin }}">linkedin.com/in/{{ site.linkedin }}</a></li>
+{% endif %}</ul>
+<button class="print-button" type="button" hidden>Print or save as PDF</button>
+</header>
+{% if page.html %}<div class="content">
+{{ page.html }}
+</div>
+{% endif %}{% if collections.experience %}<h2>Experience</h2>
+<ul class="timeline">
+{% for item in collections.experience %}<li>
+<h3>{{ item.role }}, {{ item.company }}</h3>
+<p class="meta">{% include "partials/period.html" %}{% if item.location %} · {{ item.location }}{% endif %}{% if item.note %} · {{ item.note }}{% endif %}</p>
+{% if item.stack %}<p class="meta">{{ item.stack | join(" · ") }}</p>
+{% endif %}{% if item.html %}<div class="content">
+{{ item.html }}
+</div>
+{% endif %}</li>
+{% endfor %}</ul>
+{% endif %}{% if collections.education %}<h2>Education</h2>
+<ul class="timeline">
+{% for item in collections.education %}<li>
+<h3>{{ item.degree }}{% if item.field %} in {{ item.field }}{% endif %}, {{ item.school }}</h3>
+<p class="meta">{% include "partials/period.html" %}{% if item.location %} · {{ item.location }}{% endif %}{% if item.note %} · {{ item.note }}{% endif %}</p>
+{% if item.html %}<div class="content">
+{{ item.html }}
+</div>
+{% endif %}</li>
+{% endfor %}</ul>
+{% endif %}</article>
+{% endblock %}

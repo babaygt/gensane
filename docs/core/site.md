@@ -23,7 +23,7 @@ Rendering then only has to follow these _routes_.
 | `not-found` | `/404.html`                           | `404.html`      | Always                                           |
 
 A list only has a page when it has something to list, so a site without talks has no `/talks/`. `pages/about.md` becomes the introduction
-of the about page instead of a page of its own. A theme only needs the templates for the pages its site has; a missing one is a
+of the about page instead of a page of its own, and with `theme.cv`, `pages/cv.md` the introduction of the CV. A theme only needs the templates for the pages its site has; a missing one is a
 [problem](diagnostics.md) that names the first page needing it.
 
 <!-- builds -->
