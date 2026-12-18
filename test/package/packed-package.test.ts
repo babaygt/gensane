@@ -67,7 +67,7 @@ const gensane = (folder: string, ...args: string[]) =>
 describe("the package as npm publishes it", { timeout: 120_000 }, () => {
   const packed = packedPackage();
 
-  it("holds the program, its types, the default theme and the agent skill, and no tests, maps or sources", async () => {
+  it("holds the program, its types, the default theme, the agent skill and the changelog, and no tests, maps or sources", async () => {
     const { files } = await packed;
     expect(files).toContain("dist/cli/main.js");
     expect(files).toContain("dist/index.d.ts");
@@ -75,6 +75,7 @@ describe("the package as npm publishes it", { timeout: 120_000 }, () => {
     expect(files).toContain("skills/gensane/SKILL.md");
     expect(files).toContain("skills/gensane/references/problems.md");
     expect(files).toContain("LICENSE");
+    expect(files).toContain("CHANGELOG.md");
     expect(files.filter((file) => /\.test\.|\.map$|^src\/|^test\//.test(file))).toEqual([]);
   });
 
