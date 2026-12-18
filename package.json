@@ -24,6 +24,7 @@
     "gensane": "dist/cli/main.js"
   },
   "files": [
+    "CHANGELOG.md",
     "dist",
     "skills",
     "themes"

@@ -1,0 +1,82 @@
+# Publishes a version: pushing its tag, such as v1.2.0, runs every check, publishes the package to npm and
+# writes the release on GitHub. npm trusts this file by its name, so there is no token to keep, and it
+# signs where the package came from.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: ./.github/workflows/checks.yml
+
+  # Builds with nothing from a cache, so only what the lockfile names can reach the package.
+  pack:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # All of main, to see whether the tag is on it.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Check that the tag is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: Check the version and write the notes
+        run: |
+          mkdir release
+          node scripts/release.ts "$GITHUB_REF_NAME" > release/notes.md
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: npm pack --ignore-scripts --pack-destination release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: release
+          if-no-files-found: error
+
+  # The only job npm gives access to. It has the packed file and nothing else: no repository, no tools.
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+      - run: npm publish ./release/*.tgz --ignore-scripts
+
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+      - name: Write the release on GitHub
+        run: >-
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag
+          --title "${GITHUB_REF_NAME#v}" --notes-file release/notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

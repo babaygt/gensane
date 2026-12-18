@@ -109,9 +109,19 @@ such as `node:fs`; every other module is pure and works only on what it is given
 
 ## Releasing
 
-1. Raise the version in `package.json`, and the versions the documentation shows (`pnpm check` points at each one).
-2. Build first, so npm finds the program when it starts: `pnpm build`.
-3. `npm publish`. Before anything is uploaded, it runs `pnpm check` and builds again, so a release always passes every test.
+1. On a branch, raise the version in `package.json` and the versions the documentation shows (`pnpm check` points at each one), and
+   add the version's section to `CHANGELOG.md`. Merge it.
+2. Tag that commit on `main` and push the tag: `git tag v1.2.0 && git push origin v1.2.0`.
+
+`.github/workflows/release.yml` does the rest. It runs every check on every version of Node, stops if the tag isn't the version in
+`package.json`, isn't on `main` or has nothing in the changelog, publishes the package, and writes the release on GitHub from the
+changelog. `node scripts/release.ts v1.2.0` prints those notes.
+
+There is no npm token. On npmjs.com, the package's settings name `babaygt/gensane` and `release.yml` as its trusted publisher, with
+`npm publish` allowed, so renaming that file stops releases. npm signs each version with the commit it was made from.
+
+If a job fails for a reason outside the code, run the failed jobs again. A version that reached npm can't be published again, so a
+mistake in one needs a new version.
 
 ## gensane.dev
 
