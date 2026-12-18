@@ -8,7 +8,7 @@ no dependencies: the Markdown compiler, the template language and everything els
   <img alt="The home page of the example site: a developer's name and picture, links to their profiles, projects as cards, recent posts and talks" src="docs/images/palette-default-light.png">
 </picture>
 
-> **Status:** 0.3, with analytics, a menu of your own and colors for more languages ([what changed](CHANGELOG.md)). Everything below
+> **Status:** 0.4, with link previews, an archive of every post and a CV to print ([what changed](CHANGELOG.md)). Everything below
 > works and is tested; [issues](https://github.com/babaygt/gensane/issues) and ideas are welcome.
 
 ## Start
@@ -30,8 +30,8 @@ Then write Markdown: posts in `content/blog/`, projects, talks, experience and e
 ## What you get
 
 - **A theme that needs no templates**, with [six palettes](docs/cli/config.md#theme), light and dark, all readable to WCAG AA: a
-  home page with your name, picture and profiles, a blog as a list or as cards, projects, talks, and an about page with experience
-  and education. [Any part can be replaced](docs/cli/theme.md) by one file of your own.
+  home page with your name, picture and profiles, a blog as a list or as cards, projects, talks, an about page with experience
+  and education, and a CV to print. [Any part can be replaced](docs/cli/theme.md) by one file of your own.
 - **Markdown as GitHub writes it**: tables, task lists, footnotes, callouts, and [colors in code](docs/highlight/README.md) at build
   time.
 - **Search** that finds as you type, with no server, and a table of contents on long posts.
@@ -40,7 +40,7 @@ Then write Markdown: posts in `content/blog/`, projects, talks, experience and e
 - **A skill for coding agents** such as Claude Code and Codex, so they know how a gensane site works and check their work
   ([Working with coding agents](docs/guides/coding-agents.md)).
 - **Every problem printed with its file, line and column**, and a hint how to fix it. Small, fast pages: valid HTML, accessible, and
-  less than 3 KB of CSS and two small scripts as readers download them.
+  less than 3 KB of CSS for the screen and two small scripts as readers download them.
 
 [The example site](example/), the portfolio of a developer who doesn't exist, uses every feature.
 

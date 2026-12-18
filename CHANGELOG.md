@@ -2,6 +2,38 @@
 
 What changed in each version of `@gensane/cli`, newest first.
 
+## 0.4.0
+
+Pages that look right where they are shared and on paper, a page with every post, and a CV.
+
+### Changes to check when updating
+
+- **Every page describes itself for the sites it is shared on** when the config has `site.url`. If your `head.html` has `og:` or
+  `twitter:` tags or a canonical link of its own, take them out, or each page has them twice.
+- **The build writes `robots.txt`** for a site with `site.url` at the root of its host. A `public/robots.txt` of your own is kept
+  instead.
+- **A post can't be at `/blog/archive/` anymore** (GS407), which is now the archive: give `blog/archive.md` another name or a `slug:`.
+- **Every page prints in black on white,** without the header, the footer and the buttons.
+- **A theme with its own `base.html`** has neither the link previews nor the styles for printing until you copy those lines from the
+  default theme's `base.html`. One with its own `blog.html` has no link to the archive, and one with its own `about.html` none to
+  the CV.
+
+### New
+
+- **Link previews:** a shared page shows its title, its description and a picture, which is its `cover` or else the new `site.image`
+  ([the config](docs/cli/config.md#site)).
+- **An archive** at `/blog/archive/`: every post under its year, linked from the blog.
+- **A CV** at `/cv/` with `theme: { cv: true }`, made from your experience and education, with a button to print it or save it as a
+  PDF. `content/pages/cv.md` is its introduction ([The default theme](docs/cli/theme.md#what-it-shows)).
+- **For themes of your own:** `canonical`, `previewImage`, `years`, `lists.archive` and `lists.cv`
+  ([Templates](docs/core/templates.md)).
+- **This changelog is in the package,** and each version is now published from GitHub, signed with the commit it was made from.
+
+### Fixed
+
+- **The characters U+2028 and U+2029,** which some editors paste into text, no longer break a line of frontmatter, a heading or a
+  block of code.
+
 ## 0.3.1
 
 Two fixes to the bar that asks before Google Analytics counts a visit:
