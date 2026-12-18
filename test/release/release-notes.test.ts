@@ -80,6 +80,11 @@ describe("the notes of a release", () => {
     expect(notesOf(...lines)).toBe(`${lines.join("\n")}\n`);
   });
 
+  it("keep the text around code apart from it", () => {
+    const lines = ["Before", "```", "code", "```", "After"];
+    expect(notesOf(...lines)).toBe(`${lines.join("\n")}\n`);
+  });
+
   it("lead to the files as they were in this version", () => {
     expect(notesOf("See [the config](docs/cli/config.md#analytics) and [scripts](scripts).")).toBe(
       "See [the config](https://github.com/babaygt/gensane/blob/v1.2.0/docs/cli/config.md#analytics) and " +
@@ -87,8 +92,8 @@ describe("the notes of a release", () => {
     );
   });
 
-  it("leave full addresses and links in code alone", () => {
-    const line = "[gensane.dev](https://gensane.dev/docs/) and `[a](b.md)`";
+  it("leave full addresses, links inside the notes and links in code alone", () => {
+    const line = "[gensane.dev](https://gensane.dev/docs/), [New](#new) and `[a](b.md)`";
     expect(notesOf(line)).toBe(`${line}\n`);
   });
 });
