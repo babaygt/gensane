@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
+          # The newest release of each line, with its security fixes, not the older one the runner comes with.
+          check-latest: true
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # The browser tests drive the default theme in Chromium, without a window. Chromium is kept in a
