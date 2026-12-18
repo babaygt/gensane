@@ -33,7 +33,7 @@ changed with the [`theme` settings](config.md#theme), and any part of it can be 
   [search index](../core/site.md#search) the build writes. Titles count most, then tags, then descriptions, then the text, and the
   newest comes first among equally good results.
 
-It has no web fonts and no frameworks: the CSS and each of its two scripts are less than 3 KB as readers download them. Every
+It has no web fonts and no frameworks: the CSS every page has for the screen and each of its two scripts are less than 3 KB as readers download them. Every
 page works without JavaScript except the switch, the copy buttons, the CV's print button and search. Every page of a test site with every type of content is checked by an HTML validator, and for one main
 heading, headings in order, landmarks, text for every link and image, and a skip link. In a real browser, the tests also type into search, click the switch and the copy button, check that the header stays on one line
 on a computer and that cards keep their own height, and change a file to see the page reload.

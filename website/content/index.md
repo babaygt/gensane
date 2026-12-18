@@ -27,7 +27,7 @@ npx @gensane/cli init my-site
 - **Problems with their line.** Every mistake is printed with its file, line and column, and a hint how to fix it. Broken links
   stop the build.
 - **Publishing in one file.** GitHub Pages, Cloudflare or Netlify, written by `gensane deploy init`.
-- **Small pages.** Valid HTML, accessible, and less than 3 KB of CSS as readers download it.
+- **Small pages.** Valid HTML, accessible, and less than 3 KB of CSS for the screen as readers download it.
 
 ## Made by hand
 
